@@ -250,8 +250,8 @@ cosmeticList = {
         hooks = {
             ---@param m MarioState
             [HOOK_MARIO_UPDATE] = function(m)
-                local flyActive = (m.action == ACT_FLYING and m.controller.buttonDown & L_TRIG == 0) or (m.action == ACT_SPECIAL_TRIPLE_JUMP)
-                local miscActive = m.action == ACT_SHOT_FROM_CANNON or (m.action == ACT_LONG_JUMP and math.abs(m.forwardVel) > 30) or m.particleFlags & PARTICLE_DUST ~= 0
+                local flyActive = m.action == ACT_SHOT_FROM_CANNON or (m.action == ACT_FLYING and m.controller.buttonDown & L_TRIG == 0) or (m.action == ACT_SPECIAL_TRIPLE_JUMP)
+                local miscActive = (m.action == ACT_LONG_JUMP and math.abs(m.forwardVel) > 30) or m.particleFlags & PARTICLE_DUST ~= 0
                 if miscActive or flyActive then
                     --if get_global_timer()%3 == 0 then
                         spawn_non_sync_object(id_bhvCosmeticTransCloud, E_MODEL_TRANS_CLOUD, 
