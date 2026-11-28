@@ -1,4 +1,5 @@
 local E_MODEL_FLOWER = smlua_model_util_get_id("unused_flower_geo")
+local E_MODEL_TRANS_CLOUD = smlua_model_util_get_id("trans_cloud_geo")
 
 local TEX_COSMETIC_DEFAULT = get_texture_info("cosmetic_default")
 local TEX_COSMETIC_RAINBOW = get_texture_info("cosmetic_rainbow")
@@ -49,58 +50,6 @@ end
 id_bhvCosmeticFireFoot = hook_behavior(nil, OBJ_LIST_UNIMPORTANT, true, bhv_particle_fire_init, bhv_particle_fire_loop)
 
 ---@param o Object
-local function bhv_particle_bubble_helmet_init(o)
-    o.oFlags = OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE
-    obj_set_billboard(o)
-end
-
----@param o Object
-local function bhv_particle_bubble_helmet_loop(o)
-    local m = gMarioStates[network_local_index_from_global(o.globalPlayerIndex)] ---@type MarioState
-    if not m or is_player_active(m) == 0 then
-        obj_mark_for_deletion(o)
-        return
-    end
-    local p = gPlayerSyncTable[m.playerIndex]
-    if p.cosmeticActive ~= 2 then
-        obj_mark_for_deletion(o)
-        return
-    end
-    obj_scale(o, 3.5)
-
-    local headPos = {x = 0, y = 0, z = 0}
-    local headRot = {x = 0, y = 0, z = 0}
-    get_mario_anim_part_pos(m, MARIO_ANIM_PART_HEAD, headPos)
-    get_mario_anim_part_rot(m, MARIO_ANIM_PART_HEAD, headRot)
-    headRot.y = 0
-    local headOffset = {x = 0, y = 40, z = 0}
-    vec3f_rotate_zxy(headOffset, headRot)
-    headOffset.y = headOffset.y - 40
-
-    local camYaw = atan2s(headPos.z - l.pos.z, headPos.x - l.pos.x)
-    local camLatDist = math.sqrt((headPos.z - l.pos.z)^2 + (headPos.x - l.pos.x)^2)
-    local camPitch = atan2s(camYaw*camLatDist, headPos.y - l.curPos.y)
-    local camRot = {x = 0, y = camYaw, z = 0}
-    local camOffset = {x = 0, y = 0, z = -80}
-    vec3f_rotate_zxy(camOffset, camRot)
-
-    o.oPosX = headPos.x + headOffset.x + camOffset.x + (m.marioObj.header.gfx.pos.x - prevMarioGfxPos[m.playerIndex].x)
-    o.oPosY = headPos.y + headOffset.y + camOffset.y + (m.marioObj.header.gfx.pos.y - prevMarioGfxPos[m.playerIndex].y)
-    o.oPosZ = headPos.z + headOffset.z + camOffset.z + (m.marioObj.header.gfx.pos.z - prevMarioGfxPos[m.playerIndex].z)
-    -- Used for predicting gfx velocity
-    prevMarioGfxPos[m.playerIndex].x = m.marioObj.header.gfx.pos.x
-    prevMarioGfxPos[m.playerIndex].y = m.marioObj.header.gfx.pos.y
-    prevMarioGfxPos[m.playerIndex].z = m.marioObj.header.gfx.pos.z
-
-    o.header.gfx.pos.x = o.oPosX
-    o.header.gfx.pos.y = o.oPosY
-    o.header.gfx.pos.z = o.oPosZ
-end 
-
-id_bhvCosmeticBubbleHelmet = hook_behavior(nil, OBJ_LIST_UNIMPORTANT, true, bhv_particle_bubble_helmet_init, bhv_particle_bubble_helmet_loop)
-
-
----@param o Object
 local function bhv_particle_flower_init(o)
     o.oFlags = OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE | OBJ_FLAG_SET_FACE_ANGLE_TO_MOVE_ANGLE
     obj_set_billboard(o)
@@ -139,6 +88,51 @@ local function bhv_particle_flower_loop(o)
 end
 
 id_bhvCosmeticFlower = hook_behavior(nil, OBJ_LIST_UNIMPORTANT, true, bhv_particle_flower_init, bhv_particle_flower_loop)
+
+local function bhv_particle_cloud_init(o)
+    obj_scale(o, 0)
+    o.oFlags = OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE | OBJ_FLAG_SET_FACE_ANGLE_TO_MOVE_ANGLE
+    obj_set_billboard(o)
+end
+
+---@param o Object
+local function bhv_particle_cloud_loop(o)
+    local lifetime = o.oBehParams2ndByte ~= 0 and 450 or 90
+    if o.oAction == 0 then
+        o.oVelY = o.oVelY*0.9
+        
+        obj_scale(o, o.oTimer/30)
+        o.oVelX = sins(o.oFaceAngleYaw)*o.oForwardVel*(1 - o.oTimer/30)
+        o.oVelZ = coss(o.oFaceAngleYaw)*o.oForwardVel*(1 - o.oTimer/30)
+
+        o.oPosX = o.oPosX + o.oVelX
+        o.oPosY = o.oPosY + o.oVelY
+        o.oPosZ = o.oPosZ + o.oVelZ
+
+        if o.oTimer > 30 then
+            o.oAction = o.oAction + 1
+        end
+    elseif o.oAction == 1 then
+        local m = nearest_mario_state_to_object(o)
+        if o.oTimer > lifetime or (m and obj_to_obj_dist(m.marioObj, o) < 100) then
+            o.oMoveAngleYaw = random_u16()
+            o.oForwardVel = 10 + 10*random_float()
+            o.oAction = o.oAction + 1
+        end
+    elseif o.oAction == 2 then
+        obj_scale(o, 1 - o.oTimer/30)
+        o.oVelX = sins(o.oFaceAngleYaw)*o.oForwardVel*(o.oTimer/30)
+        o.oVelZ = coss(o.oFaceAngleYaw)*o.oForwardVel*(o.oTimer/30)
+
+        o.oPosX = o.oPosX + o.oVelX
+        o.oPosZ = o.oPosZ + o.oVelZ
+        if o.oTimer > 30 then
+            obj_mark_for_deletion(o)
+        end
+    end
+end
+
+id_bhvCosmeticTransCloud = hook_behavior(nil, OBJ_LIST_UNIMPORTANT, true, bhv_particle_cloud_init, bhv_particle_cloud_loop)
 
 cosmeticList = {
     {
@@ -253,7 +247,27 @@ cosmeticList = {
         key = "TransClouds",
         desc = "A Cosmetic that leaves a trail\nof soft colored clouds behind you!",
         texture = TEX_COSMETIC_COTTON_CANDY_CLOUDS,
-        hooks = {}
+        hooks = {
+            ---@param m MarioState
+            [HOOK_MARIO_UPDATE] = function(m)
+                local flyActive = (m.action == ACT_FLYING and m.controller.buttonDown & L_TRIG == 0) or (m.action == ACT_SPECIAL_TRIPLE_JUMP)
+                local miscActive = m.action == ACT_SHOT_FROM_CANNON or (m.action == ACT_LONG_JUMP and math.abs(m.forwardVel) > 30) or m.particleFlags & PARTICLE_DUST ~= 0
+                if miscActive or flyActive then
+                    --if get_global_timer()%3 == 0 then
+                        spawn_non_sync_object(id_bhvCosmeticTransCloud, E_MODEL_TRANS_CLOUD, 
+                            m.pos.x,
+                            m.pos.y,
+                            m.pos.z,
+                        function(o)
+                            o.oBehParams2ndByte = flyActive and 1 or 0
+                            o.oForwardVel = m.forwardVel
+                            o.oMoveAngleYaw = m.faceAngle.y - 0xA00 + 0x1400*random_float()
+                            o.oAnimState = math.round(1 + math.sin((get_global_timer() + random_float()*15)/15))
+                        end)
+                    --end
+                end
+            end,
+        }
     },
 }
 

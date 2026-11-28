@@ -1,0 +1,18 @@
+extern const GeoLayout trans_cloud_geo_opt_1[];
+extern const GeoLayout trans_cloud_geo_opt_2[];
+extern const GeoLayout trans_cloud_geo[];
+extern Lights1 trans_cloud_Cloud_lights;
+extern Lights1 trans_cloud_Cloud_Pink_lights;
+extern Lights1 trans_cloud_Cloud_Blue_lights;
+extern u8 trans_cloud_cloud_ia8[];
+extern Vtx trans_cloud_dl_mesh_layer_5_vtx_0[4];
+extern Gfx trans_cloud_dl_mesh_layer_5_tri_0[];
+extern Gfx mat_trans_cloud_Cloud[];
+extern Gfx mat_revert_trans_cloud_Cloud[];
+extern Gfx mat_trans_cloud_Cloud_Pink[];
+extern Gfx mat_revert_trans_cloud_Cloud_Pink[];
+extern Gfx mat_trans_cloud_Cloud_Blue[];
+extern Gfx mat_revert_trans_cloud_Cloud_Blue[];
+extern Gfx trans_cloud_dl_mesh_layer_5_with_revert[];
+extern Gfx trans_cloud_dl_mesh_layer_5_opt_1_with_revert[];
+extern Gfx trans_cloud_dl_mesh_layer_5_opt_2_with_revert[];
