@@ -97,10 +97,12 @@ local function bhv_particle_cloud_init(o)
     obj_set_billboard(o)
 end
 
+local transCloudLifetimes = {450, 60, 5}
+
 ---@param o Object
 local function bhv_particle_cloud_loop(o)
-    local lifetime = o.oBehParams2ndByte ~= 0 and 450 or 60
-    local scale = math.clamp(math.lerp(0.4, 2, o.oForwardVel/30), 0.4, 2)
+    local lifetime = transCloudLifetimes[o.oBehParams2ndByte + 1]
+    local scale = math.clamp(math.lerp(0.4, 2, o.oForwardVel/30), 0.4, 2)*(o.oBehParams2ndByte ~= 2 and 1 or 0.5)
     if o.oAction == 0 then
         o.oVelY = o.oVelY*0.9
         
@@ -254,18 +256,25 @@ cosmeticList = {
             ---@param m MarioState
             [HOOK_MARIO_UPDATE] = function(m)
                 local flyActive = m.action == ACT_SHOT_FROM_CANNON or (m.action == ACT_FLYING and m.controller.buttonDown & L_TRIG == 0) or (m.action == ACT_SPECIAL_TRIPLE_JUMP) or (m.pos.y < m.peakHeight - 1000 and m.action & ACT_FLAG_AIR ~= 0)
-                local miscActive = (m.action == ACT_LONG_JUMP and math.abs(m.forwardVel) > 30) or m.particleFlags & PARTICLE_DUST ~= 0 or (m.action == ACT_WALL_KICK_AIR and m.vel.y > -30)
-                if miscActive or flyActive then
+                local moveActive = (m.action & ACT_FLAG_AIR ~= 0 and math.abs(m.forwardVel) > 40)
+                local miscActive = m.particleFlags & PARTICLE_DUST ~= 0 or (m.action == ACT_WALL_KICK_AIR and m.vel.y > -30)
+                if miscActive or flyActive or moveActive then
                     --if get_global_timer()%3 == 0 then
                         spawn_non_sync_object(id_bhvCosmeticTransCloud, E_MODEL_TRANS_CLOUD, 
                             m.pos.x,
                             m.pos.y,
                             m.pos.z,
                         function(o)
-                            o.oBehParams2ndByte = flyActive and 1 or 0
+                            if flyActive then
+                                o.oBehParams2ndByte = 0
+                            elseif moveActive then
+                                o.oBehParams2ndByte = 2
+                            elseif miscActive then
+                                o.oBehParams2ndByte = 1
+                            end
                             o.oForwardVel = m.forwardVel*0.5
                             o.oMoveAngleYaw = m.faceAngle.y - 0x1000 + 0x2000*random_float()
-                            local transTimer = math.sin((get_global_timer() + random_float()*15)/15)
+                            local transTimer = math.sin((get_global_timer() + random_float()*15)/10)
                             if transTimer < -0.6 then
                                 o.oAnimState = 0
                             elseif transTimer > 0.6 then
