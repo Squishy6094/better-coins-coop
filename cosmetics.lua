@@ -99,7 +99,7 @@ end
 
 ---@param o Object
 local function bhv_particle_cloud_loop(o)
-    local lifetime = o.oBehParams2ndByte ~= 0 and 450 or 90
+    local lifetime = o.oBehParams2ndByte ~= 0 and 450 or 60
     local scale = math.clamp(math.lerp(0.4, 2, o.oForwardVel/30), 0.4, 2)
     if o.oAction == 0 then
         o.oVelY = o.oVelY*0.9
@@ -264,8 +264,15 @@ cosmeticList = {
                         function(o)
                             o.oBehParams2ndByte = flyActive and 1 or 0
                             o.oForwardVel = m.forwardVel*0.5
-                            o.oMoveAngleYaw = m.faceAngle.y - 0xA00 + 0x1400*random_float()
-                            o.oAnimState = math.round(1 + math.sin((get_global_timer() + random_float()*15)/15))
+                            o.oMoveAngleYaw = m.faceAngle.y - 0x1000 + 0x2000*random_float()
+                            local transTimer = math.sin((get_global_timer() + random_float()*15)/15)
+                            if transTimer < -0.6 then
+                                o.oAnimState = 0
+                            elseif transTimer > 0.6 then
+                                o.oAnimState = 2
+                            else
+                                o.oAnimState = 1
+                            end
                         end)
                     --end
                 end
