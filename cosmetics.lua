@@ -92,22 +92,26 @@ id_bhvCosmeticFlower = hook_behavior(nil, OBJ_LIST_UNIMPORTANT, true, bhv_partic
 local function bhv_particle_cloud_init(o)
     obj_scale(o, 0)
     o.oFlags = OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE | OBJ_FLAG_SET_FACE_ANGLE_TO_MOVE_ANGLE
+    o.hitboxHeight = 100
+    o.hitboxRadius = 100
     obj_set_billboard(o)
 end
 
 ---@param o Object
 local function bhv_particle_cloud_loop(o)
     local lifetime = o.oBehParams2ndByte ~= 0 and 450 or 90
+    local scale = math.clamp(math.lerp(0.4, 2, o.oForwardVel/30), 0.4, 2)
     if o.oAction == 0 then
         o.oVelY = o.oVelY*0.9
         
-        obj_scale(o, o.oTimer/30)
+        obj_scale(o, (o.oTimer/30)*scale)
         o.oVelX = sins(o.oFaceAngleYaw)*o.oForwardVel*(1 - o.oTimer/30)
         o.oVelZ = coss(o.oFaceAngleYaw)*o.oForwardVel*(1 - o.oTimer/30)
 
         o.oPosX = o.oPosX + o.oVelX
         o.oPosY = o.oPosY + o.oVelY
         o.oPosZ = o.oPosZ + o.oVelZ
+        obj_find_wall(o.oPosX + o.oVelX, o.oPosY, o.oPosZ + o.oVelZ, o.oVelX, o.oVelZ)
 
         if o.oTimer > 30 then
             o.oAction = o.oAction + 1
@@ -116,16 +120,15 @@ local function bhv_particle_cloud_loop(o)
         local m = nearest_mario_state_to_object(o)
         if o.oTimer > lifetime or (m and obj_to_obj_dist(m.marioObj, o) < 100) then
             o.oMoveAngleYaw = random_u16()
-            o.oForwardVel = 10 + 10*random_float()
+            o.oVelX = sins(o.oMoveAngleYaw)*(10 + 10*random_float())
+            o.oVelZ = coss(o.oMoveAngleYaw)*(10 + 10*random_float())
             o.oAction = o.oAction + 1
         end
     elseif o.oAction == 2 then
-        obj_scale(o, 1 - o.oTimer/30)
-        o.oVelX = sins(o.oFaceAngleYaw)*o.oForwardVel*(o.oTimer/30)
-        o.oVelZ = coss(o.oFaceAngleYaw)*o.oForwardVel*(o.oTimer/30)
+        obj_scale(o, (1 - o.oTimer/30)*scale)
 
-        o.oPosX = o.oPosX + o.oVelX
-        o.oPosZ = o.oPosZ + o.oVelZ
+        o.oPosX = o.oPosX + o.oVelX*(o.oTimer/30)
+        o.oPosZ = o.oPosZ + o.oVelZ*(o.oTimer/30)
         if o.oTimer > 30 then
             obj_mark_for_deletion(o)
         end
@@ -250,8 +253,8 @@ cosmeticList = {
         hooks = {
             ---@param m MarioState
             [HOOK_MARIO_UPDATE] = function(m)
-                local flyActive = m.action == ACT_SHOT_FROM_CANNON or (m.action == ACT_FLYING and m.controller.buttonDown & L_TRIG == 0) or (m.action == ACT_SPECIAL_TRIPLE_JUMP)
-                local miscActive = (m.action == ACT_LONG_JUMP and math.abs(m.forwardVel) > 30) or m.particleFlags & PARTICLE_DUST ~= 0
+                local flyActive = m.action == ACT_SHOT_FROM_CANNON or (m.action == ACT_FLYING and m.controller.buttonDown & L_TRIG == 0) or (m.action == ACT_SPECIAL_TRIPLE_JUMP) or (m.pos.y < m.peakHeight - 1000 and m.action & ACT_FLAG_AIR ~= 0)
+                local miscActive = (m.action == ACT_LONG_JUMP and math.abs(m.forwardVel) > 30) or m.particleFlags & PARTICLE_DUST ~= 0 or (m.action == ACT_WALL_KICK_AIR and m.vel.y > -30)
                 if miscActive or flyActive then
                     --if get_global_timer()%3 == 0 then
                         spawn_non_sync_object(id_bhvCosmeticTransCloud, E_MODEL_TRANS_CLOUD, 
@@ -260,7 +263,7 @@ cosmeticList = {
                             m.pos.z,
                         function(o)
                             o.oBehParams2ndByte = flyActive and 1 or 0
-                            o.oForwardVel = m.forwardVel
+                            o.oForwardVel = m.forwardVel*0.5
                             o.oMoveAngleYaw = m.faceAngle.y - 0xA00 + 0x1400*random_float()
                             o.oAnimState = math.round(1 + math.sin((get_global_timer() + random_float()*15)/15))
                         end)
