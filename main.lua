@@ -322,6 +322,7 @@ local function star_tracker()
     end
 
     y = y + 32*0.225
+    djui_hud_set_color(255, 255, hud_get_value(HUD_DISPLAY_STARS) < hackData.starCount and 255 or 127, 255)
     djui_hud_print_text("Total - "..tostring(hud_get_value(HUD_DISPLAY_STARS)).."/"..hackData.starCount, sW - 120, y, 0.25, 0.225)
 end
 
