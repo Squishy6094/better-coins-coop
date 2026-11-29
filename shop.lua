@@ -17,6 +17,7 @@ local shopItems = {
     ]]
     {
         name = "Pink Companion",
+        type = "Companion",
         key = "pinkCoin",
         stockDefault = 1,
         coins = modfs_storage_load_bool("redeem"..redeemPinkCoin, false) and 1000 or 30000,
@@ -68,7 +69,8 @@ local shopItems = {
         end,
     },
     {
-        name = "Japanese Red Coin Sound",
+        name = "Japanese Red Coin",
+        type = "Sound Effect",
         key = "jpRedCoinSounds",
         stockDefault = 1,
         coins = 1500,
@@ -115,6 +117,7 @@ local shopItems = {
     },
     {
         name = "Special Triple Jump",
+        type = "Movement",
         key = "specialTripleJump",
         stockDefault = 1,
         coins = 100 * (gBetterCoinValues.numCoinsToLife or 50),
@@ -209,7 +212,8 @@ local function init_shop_items()
     -- Add Cosmetics automatically
     for id, data in ipairs(cosmeticList) do
         add_shop_item({
-            name = "Cosmetic "..data.name,
+            name = data.name,
+            type = "Cosmetic",
             key = "cosmetic"..data.key,
             stockDefault = 1,
             coins = 3000,
@@ -258,7 +262,7 @@ local function init_shop_items()
     pinkCoinItem = get_shop_item_from_name("Pink Companion")
     gPlayerSyncTable[0].pinkCoinActive = pinkCoinItem.stock == 0 and modfs_storage_load_bool("pinkCoinToggle", false) or false
 
-    jpRedCoinItem = get_shop_item_from_name("Japanese Red Coin Sound")
+    jpRedCoinItem = get_shop_item_from_name("Japanese Red Coin")
     configJPReds = jpRedCoinItem.stock == 0 and modfs_storage_load_integer("configJPReds", 0) or 0
 end
 
@@ -485,8 +489,8 @@ local function hud_render()
                 djui_hud_set_font(FONT_NORMAL)
                 local tW, tH = djui_hud_measure_text(item.name)
                 local tS = math.min((shopW*0.4 - 14)/(tW*0.5), 1)*0.5*s
-                djui_hud_print_text(item.name, x, y, tS, tS)
-                y = y + tH*tS
+                djui_hud_print_text(item.name, x, y, tS, 0.5)
+                y = y + tH*0.5
 
                 -- Cost
                 y = y + 2
@@ -505,13 +509,20 @@ local function hud_render()
                 djui_hud_set_color(dialogTextR, dialogTextG, dialogTextB, dialogTextA)
 
                 -- Stock
+                djui_hud_set_font(FONT_NORMAL)
                 if item.stock ~= -1 then
                     y = y + 2
-                    djui_hud_set_font(FONT_NORMAL)
                     local stockText = item.stock > 0 and "Stock: "..item.stock or "Out of Stock!"
                     djui_hud_print_text(stockText, x, y, 0.25*s, 0.25*s)
                     tW, tH = djui_hud_measure_text(stockText)
                     y = y + tH*0.25
+                end
+
+                -- Type
+                if item.type then
+                    local typeText = "Type: "..item.type
+                    tW, tH = djui_hud_measure_text(typeText)
+                    djui_hud_print_text(typeText, x + shopW*0.4 - 13 - tW*0.25*s, y - tH*0.25*s, 0.25*s, 0.25*s)
                 end
 
                 -- Line
@@ -521,7 +532,6 @@ local function hud_render()
                 y = y + 4
 
                 -- Description
-                djui_hud_set_font(FONT_NORMAL)
                 local descText = run_func_or_get_var(item.description, item)
                 djui_hud_print_text(descText, x, y, 0.25*s, 0.25*s)
                 tW, tH = djui_hud_measure_text(descText)
