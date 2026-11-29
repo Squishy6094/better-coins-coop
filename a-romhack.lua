@@ -271,7 +271,6 @@ romhackData = {
 
 if not romhackData[CURR_ROMHACK] then
     romhackData[CURR_ROMHACK] = {
-        starCount = -1,
         [LEVEL_CASTLE_GROUNDS] = {},
         [LEVEL_CASTLE] = {},
         [LEVEL_CASTLE_COURTYARD] = {},
@@ -325,7 +324,6 @@ end
 function set_romhack_data(romhack, hackData)
     romhack = romhack or CURR_ROMHACK
     romhackData[romhack] = hackData
-    romhackData[romhack].starCount = romhackData[romhack].starCount or -1
     on_mods_loaded()
 end
 
@@ -501,8 +499,6 @@ local function get_all_possible_level_stars(level)
         stars = stars + 1
     end
 
-    --if sGaslightStars[level] then stars = stars + 1 end
-
     return stars
 end
 
@@ -511,11 +507,18 @@ local function get_max_possible_stars()
     local count = 0
     for _, levelNum in pairs(sLevelTable) do
         if levelNum and not (isRomhack and level_is_vanilla_level(levelNum)) then
-            local courseNum = get_level_course_num(levelNum)
-            local levelCollected = save_file_get_course_star_count(get_current_save_file_num() - 1, courseNum - 1)
+            --local courseNum = get_level_course_num(levelNum)
+            --local levelCollected = save_file_get_course_star_count(get_current_save_file_num() - 1, courseNum - 1)
             local levelCount = get_all_possible_level_stars(levelNum)
             count = count + levelCount
-            log_to_console("   "..levelNum.. " - " .. get_level_name(courseNum, levelNum, 1) .. " - " .. tostring(levelCollected) .. "/" .. tostring(levelCount) .. " ("..tostring(count)..")", (levelCollected < levelCount) and CONSOLE_MESSAGE_WARNING or CONSOLE_MESSAGE_INFO)
+            --log_to_console("   "..levelNum.. " - " .. get_level_name(courseNum, levelNum, 1) .. " - " .. tostring(levelCollected) .. "/" .. tostring(levelCount) .. " ("..tostring(count)..")", (levelCollected < levelCount) and CONSOLE_MESSAGE_WARNING or CONSOLE_MESSAGE_INFO)
+            if not romhackData[CURR_ROMHACK][levelNum] then
+                romhackData[CURR_ROMHACK][levelNum] = {}
+            end
+            romhackData[CURR_ROMHACK][levelNum].parsedStars = levelCount or 0
+            if not romhackData[CURR_ROMHACK][levelNum].starCount then
+                romhackData[CURR_ROMHACK][levelNum].starCount = romhackData[CURR_ROMHACK][levelNum].parsedStars
+            end
         end
     end
 
@@ -532,7 +535,7 @@ local function get_max_possible_stars()
 end
 
 romhackData[CURR_ROMHACK].parsedStars = get_max_possible_stars()
-if romhackData[CURR_ROMHACK].starCount == -1 then
+if not romhackData[CURR_ROMHACK].starCount then
     romhackData[CURR_ROMHACK].starCount = romhackData[CURR_ROMHACK].parsedStars
 end
 

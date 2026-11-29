@@ -263,6 +263,68 @@ local function coin_counter()
     end
 end
 
+local function star_tracker()
+    if not djui_hud_is_pause_menu_created() then return end
+    
+    djui_hud_set_resolution(RESOLUTION_N64)
+    local sW = djui_hud_get_screen_width()
+
+    djui_hud_set_font(FONT_NORMAL)
+    djui_hud_set_color(255, 255, 255, 255)
+    local _, hackData = get_romhack_data()
+    local y = 10
+    local renderQueue = {}
+    for levelNum, levelData in pairs(hackData) do
+        if type(levelNum) == "number" then
+            local levelTotal = (levelData.starCount or 0)
+            log_to_console(tostring(levelNum).."-"..tostring(levelTotal))
+            if levelTotal > 0 then
+                local courseNum = get_level_course_num(levelNum)
+                local levelCollected = save_file_get_course_star_count(get_current_save_file_num() - 1, courseNum - 1)
+                local name = get_level_name(courseNum, levelNum, 1)
+                local color = {r = 255, g = 255, b = 255}
+                if levelCollected == 0 and courseNum ~= 0 then
+                    name = "???"
+                    color.r = 127
+                    color.g = 127
+                    color.b = 127
+                elseif levelCollected >= levelTotal then
+                    color.b = 127
+                end
+                table.insert(renderQueue, {
+                    course = courseNum,
+                    text = name .. " - " .. tostring(levelCollected) .. "/" .. tostring(levelTotal),
+                    color = color,
+                })
+            end
+        end
+    end
+    table.sort(renderQueue, function(a, b)
+        return a.course < b.course
+    end)
+
+    local secretGap = false
+    for i = 0, #renderQueue do
+        local data = renderQueue[i]
+        if data then
+            if data.course > 15 and not secretGap then
+                y = y + 32*0.225
+                secretGap = true
+            end
+            djui_hud_set_color(data.color.r, data.color.g, data.color.b, 255)
+            djui_hud_print_text(data.text, sW - 120, y, 0.25, 0.225)
+            if data.course <= 15 and data.course > 0 then
+                local cW = djui_hud_measure_text(tostring(data.course))
+                djui_hud_print_text(tostring(data.course), sW - 120 - cW*0.25 - 3, y, 0.25, 0.225)
+            end
+            y = y + 32*0.225
+        end
+    end
+
+    y = y + 32*0.225
+    djui_hud_print_text("Total - "..tostring(hud_get_value(HUD_DISPLAY_STARS)).."/"..hackData.starCount, sW - 120, y, 0.25, 0.225)
+end
+
 local coinSoundCombo = 0
 local coinSoundComboEnd = 0
 customCoinSound = false
@@ -364,6 +426,7 @@ local function on_exit()
 end
 
 hook_event(HOOK_ON_HUD_RENDER_BEHIND, coin_counter)
+hook_event(HOOK_ON_HUD_RENDER, star_tracker)
 hook_event(HOOK_ON_INTERACT, interact)
 hook_event(HOOK_ON_PLAY_SOUND, on_coin_sound)
 hook_event(HOOK_ON_LEVEL_INIT, level_init)
