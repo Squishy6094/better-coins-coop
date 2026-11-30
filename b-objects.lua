@@ -1173,18 +1173,19 @@ local function bhv_retro_secret_loop(o)
     end
     cur_obj_scale(squishScale)
     if o.oAction == 0 then
-        local m = gMarioStates[0]
-        if m and obj_check_hitbox_overlap(m.marioObj, o) and determine_interaction(m, o) == INT_GROUND_POUND and m.action & ACT_FLAG_AIR == 0 then
-            cur_obj_unhide()
+        local nM = nearest_mario_state_to_object(o)
+        if nM and obj_check_hitbox_overlap(nM.marioObj, o) and determine_interaction(nM, o) == INT_GROUND_POUND and nM.action & ACT_FLAG_AIR == 0 then
             -- note, pitch in 1.6 based on size
             audio_sample_play(SOUND_RETRO_DEATH, {x = o.oPosX, y = o.oPosY, z = o.oPosZ}, 1)
+            if nM.playerIndex == 0 then
+                cur_obj_unhide()
+                o.oMoveAngleYaw = random_u16()
+                o.oForwardVel = 5
+                o.oVelY = 40
+                o.oFriction = 1
 
-            o.oMoveAngleYaw = random_u16()
-            o.oForwardVel = 5
-            o.oVelY = 40
-            o.oFriction = 1
-
-            o.oAction = 1
+                o.oAction = 1
+            end
         end
         if o.oNumLootCoins > 10 and random_float() > 0.99 then
             spawn_non_sync_object(id_bhvSparkleSpawn, E_MODEL_NONE, o.oPosX, o.oPosY, o.oPosZ, function() end)

@@ -710,7 +710,7 @@ local function on_sync()
     local retroSpawn = master_cap_get_spawn("retroSecret", spawn_req_retro, nil, nil, nil)
     if retroSpawn then
         spawn_non_sync_object(id_bhvRetroSecret, E_MODEL_RETRO_SECRET, retroSpawn.x, retroSpawn.y, retroSpawn.z, function (o)
-            o.oNumLootCoins = modfs_storage_load_bool(retro_secret_get_save_flag(), false) and 10 or 250
+            o.oNumLootCoins = modfs_storage_load_bool(retro_secret_get_save_flag(), false) and 10 or 150
         end)
     end
 
