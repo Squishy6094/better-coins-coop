@@ -173,6 +173,9 @@ local shopItems = {
 local function setup_item(item)
     item.stockDefault = item.stockDefault or -1
     item.stock = item.stockDefault ~= -1 and modfs_storage_load_integer("shop"..item.key.."Stock", item.stockDefault) or -1
+    if item.restockTime then
+        item.restockAt = modfs_storage_load_integer("shop"..item.key.."Restock", 0)
+    end
     item.color = item.color or function(item)
         local color = (item.stock ~= 0 or item.before_interact) and 255 or 100
         return {
@@ -511,8 +514,19 @@ local function hud_render()
                 -- Stock
                 djui_hud_set_font(FONT_NORMAL)
                 if item.stock ~= -1 then
+                    item.stock = math.min(item.stock, item.stockDefault)
                     y = y + 2
                     local stockText = item.stock > 0 and "Stock: "..item.stock or "Out of Stock!"
+                    if item.restockAt and item.restockAt ~= 0 then
+                        if item.restockAt > get_time() then
+                            stockText = stockText .. " (" .. timestamp((item.restockAt - get_time())*30):sub(1, -3) .. ")"
+                        else
+                            item.stock = item.stockDefault
+                            modfs_storage_save_integer("shop"..item.key.."Stock", item.stock)
+                            item.restockAt = 0
+                            modfs_storage_save_integer("shop"..item.key.."Restock", 0)
+                        end
+                    end
                     djui_hud_print_text(stockText, x, y, 0.25*s, 0.25*s)
                     tW, tH = djui_hud_measure_text(stockText)
                     y = y + tH*0.25
@@ -559,11 +573,17 @@ local function hud_render()
                                 item.stock = item.stock - 1
                                 modfs_storage_save_integer("shop"..item.key.."Stock", item.stock)
                             end
+                            if item.restockTime and item.restockAt == 0 then
+                                item.restockAt = get_time() + item.restockTime
+                                modfs_storage_save_integer("shop"..item.key.."Restock", item.restockAt)
+                            end
                             if item.interact then
                                 item.interact(item) 
                             end
-                        elseif item.stock ~= 0 then
-                            shakeTimer = 15
+                        else
+                            if savedCoinCount < item.coins then
+                                shakeTimer = 15
+                            end
                             play_sound(SOUND_MENU_CAMERA_BUZZ, gGlobalSoundSource)
                         end
                     end
