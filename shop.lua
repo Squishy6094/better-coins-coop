@@ -16,6 +16,20 @@ local shopItems = {
     },
     ]]
     {
+        name = "1up Mushroom",
+        type = "Consumable",
+        key = "1up",
+        coins = function(item)
+            return gBetterCoinValues.numCoinsToLife*0.5 
+        end,
+        texture = get_texture_info("mushroom_1up_seg3_texture_03029628"),
+        description = "A green 'shroom that'll up your\nLife Counter by 1, it'll save you\nthe walk back if you got one to\nspare!",
+        interact = function(item)
+            m.numLives = m.numLives + 1
+            play_sound(SOUND_GENERAL_COLLECT_1UP, gGlobalSoundSource)
+        end,
+    },
+    {
         name = "Pink Companion",
         type = "Companion",
         key = "pinkCoin",
@@ -500,7 +514,7 @@ local function hud_render()
                 djui_hud_set_font(FONT_HUD)
                 local stockColor = (item.stock ~= 0) and 255 or 150
                 djui_hud_set_color(stockColor, stockColor, stockColor, 255)
-                local coinText = tostring(item.coins):gsub("-", "M")
+                local coinText = tostring(math.round(run_func_or_get_var(item.coins, item))):gsub("-", "M")
                 djui_hud_render_texture(gTextures.coin, x, y, 0.5, 0.5)
                 djui_hud_print_text(coinText, x + 8, y, 0.5*s, 0.5*s)
                 tW, tH = djui_hud_measure_text(coinText)
@@ -565,8 +579,9 @@ local function hud_render()
                         beforeInteract = item.before_interact(item)
                     end
                     if beforeInteract ~= nil then
-                        if savedCoinCount >= item.coins and item.stock ~= 0 and beforeInteract then
-                            prevCoinAmount = item.coins
+                        local cost = math.round(run_func_or_get_var(item.coins, item))
+                        if savedCoinCount >= cost and item.stock ~= 0 and beforeInteract then
+                            prevCoinAmount = cost
                             savedCoinCount = savedCoinCount - item.coins
                             save_coin_count()
                             if item.stock ~= -1 then
@@ -581,7 +596,7 @@ local function hud_render()
                                 item.interact(item) 
                             end
                         else
-                            if savedCoinCount < item.coins then
+                            if savedCoinCount < cost then
                                 shakeTimer = 15
                             end
                             play_sound(SOUND_MENU_CAMERA_BUZZ, gGlobalSoundSource)

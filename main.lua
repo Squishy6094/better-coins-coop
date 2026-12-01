@@ -23,8 +23,8 @@ gGlobalSyncTable.courtyardSecretSolved = false
 -- Handle Level and Server Settings
 gBetterCoinValues = {}
 local function on_mods_loaded()
-    -- Handle coin lives ourselves
-    gBetterCoinValues.numCoinsToLife = gLevelValues.numCoinsToLife
+    -- Handle coin lives ourselves, double for fun
+    gBetterCoinValues.numCoinsToLife = gLevelValues.numCoinsToLife*2
     gLevelValues.numCoinsToLife = 0
 end
 
@@ -388,7 +388,12 @@ local function courtyard_secret()
     end
 end
 
+local queueGameOverPunish = false
 local function level_init()
+    if queueGameOverPunish then
+        reward_user_coins(-500)
+        queueGameOverPunish = false
+    end
     save_coin_count()
     if gNetworkPlayers[0].currCourseNum == 0 then
         gMarioStates[0].numCoins = 0
@@ -426,6 +431,13 @@ local function on_exit()
     log_to_console("Better Coins: Saved Coin Count, "..(profit >= 0 and "Profited " or "Lost ") .. math.abs(profit) .. " Coin"..(math.abs(profit) ~= 1 and "s" or "").." this Session.")
 end
 
+local function on_death()
+    -- Punish
+    if gMarioStates[0].numLives <= 0 then
+        queueGameOverPunish = true
+    end
+end
+
 hook_event(HOOK_ON_HUD_RENDER_BEHIND, coin_counter)
 hook_event(HOOK_ON_HUD_RENDER, star_tracker)
 hook_event(HOOK_ON_INTERACT, interact)
@@ -434,6 +446,7 @@ hook_event(HOOK_ON_LEVEL_INIT, level_init)
 hook_event(HOOK_ON_SYNC_VALID, on_sync)
 hook_event(HOOK_MARIO_UPDATE, mario_update)
 hook_event(HOOK_ON_EXIT, on_exit)
+hook_event(HOOK_ON_DEATH, on_death)
 
 local resetConfirm = false
 local function chat_command(msg)
