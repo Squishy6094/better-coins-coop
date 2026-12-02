@@ -23,7 +23,22 @@ local shopItems = {
             return gBetterCoinValues.numCoinsToLife*0.5 
         end,
         texture = get_texture_info("mushroom_1up_seg3_texture_03029628"),
-        description = "A green 'shroom that'll up your\nLife Counter by 1, it'll save you\nthe walk back if you got one to\nspare!",
+        description = function(item)
+            local desc = "A green 'shroom that'll up your\nLife Counter by 1, it'll save you\nthe walk back if you got one to\nspare!"
+            if not gBetterCoinValues.livesEnabled then
+                desc = desc.."\n\nLives are currently unavalible!"
+            end
+            return desc
+        end,
+        color = function(item)
+            if not gBetterCoinValues.livesEnabled then
+                return {r = 127, g = 127, b = 127, a = 255}
+            end
+            return {r = 255, g = 255, b = 255, a = 255}
+        end,
+        before_interact = function(item)
+            return gBetterCoinValues.livesEnabled
+        end,
         interact = function(item)
             m.numLives = m.numLives + 1
             play_sound(SOUND_GENERAL_COLLECT_1UP, gGlobalSoundSource)
@@ -582,7 +597,7 @@ local function hud_render()
                         local cost = math.round(run_func_or_get_var(item.coins, item))
                         if savedCoinCount >= cost and item.stock ~= 0 and beforeInteract then
                             prevCoinAmount = cost
-                            savedCoinCount = savedCoinCount - item.coins
+                            savedCoinCount = savedCoinCount - cost
                             save_coin_count()
                             if item.stock ~= -1 then
                                 item.stock = item.stock - 1
