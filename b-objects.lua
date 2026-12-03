@@ -839,10 +839,15 @@ id_bhvMasterCapSwitch = hook_behavior(id_bhvMasterCapSwitch, OBJ_LIST_SURFACE, t
 local function on_mods_loaded()
 
 DIALOG_SHOPKEEPER_1 = smlua_text_utils_allocate_dialog()
+DIALOG_SHOPKEEPER_CLOUDS = smlua_text_utils_allocate_dialog()
 smlua_text_utils_dialog_replace(DIALOG_SHOPKEEPER_1, 1, 4, 30, 200, "Come look at our stock\
 today! We have lots of\
 fun trinkets for you\
 to browse!")
+smlua_text_utils_dialog_replace(DIALOG_SHOPKEEPER_CLOUDS, 1, 4, 30, 200, "Cough! Cough! Cough!\
+Too many clouds...\
+\
+Oufghhh...")
 
 end
 
@@ -872,6 +877,40 @@ function shopkeeper_face_switch(node, matStackIndex)
     local toNode = 0
 
     asSwitchNode.selectedCase = toNode
+end
+
+shopkeeperDialogHooks = {
+    function (o)
+        local oCloud = obj_get_first_with_behavior_id(id_bhvCosmeticTransCloud)
+        local cloudCount = 0
+        while oCloud do
+            if obj_to_obj_dist(o, oCloud) < 300 then
+                cloudCount = cloudCount + 1
+            end
+            oCloud = obj_get_next_with_same_behavior_id(oCloud)
+        end
+
+        if cloudCount > 10 then
+            return DIALOG_SHOPKEEPER_CLOUDS
+        end
+    end,
+}
+
+-- Hooks a function to run when interacting with the Shopkeeper, return a dialogID to use it 
+function hook_shopkeeper_context_dialog(func)
+    table.insert(shopkeeperDialogHooks, func)
+end
+
+---@return DialogId
+local function get_shopkeeper_dialog_from_context(o)
+    local dialogId = DIALOG_SHOPKEEPER_1
+    for _, func in pairs(shopkeeperDialogHooks) do
+        local newDialog = func(o)
+        if newDialog then
+            dialogId = newDialog
+        end
+    end
+    return dialogId
 end
 
 ---@param o Object 
@@ -913,7 +952,8 @@ local function bhv_shopkeeper_loop(o)
             o.oAction = 1;
         end
     elseif o.oAction == 1 then
-        if cutscene_object_with_dialog(CUTSCENE_DIALOG, o, DIALOG_SHOPKEEPER_1) ~= BOBOMB_BUDDY_BP_STYPE_GENERIC then
+        if cutscene_object_with_dialog(CUTSCENE_DIALOG, o, get_shopkeeper_dialog_from_context(o)) ~= BOBOMB_BUDDY_BP_STYPE_GENERIC then
+            set_mario_action(m, ACT_READING_NPC_DIALOG, 0)
             gShopBoxState = 0
             play_sound(SOUND_MENU_MESSAGE_APPEAR, gGlobalSoundSource)
             o.oAction = 0
