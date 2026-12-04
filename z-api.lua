@@ -16,6 +16,7 @@ _G.betterCoins = {
 
     reward_user_coins = reward_user_coins,
     add_shop_item = add_shop_item,
+    get_shop_item_from_name = get_shop_item_from_name,
     add_cosmetic = add_cosmetic,
     hook_shopkeeper_context_dialog = hook_shopkeeper_context_dialog,
 

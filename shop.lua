@@ -225,6 +225,7 @@ function add_shop_item(item)
     end
     setup_item(item)
     table.insert(shopItems, item)
+    return shopItems[#shopItems]
 end
 
 function get_shop_item_from_name(name)
@@ -642,4 +643,14 @@ local function hud_render()
     end
 end
 
+local function update_items()
+    for id, item in pairs(shopItems) do
+        if item.prevStock ~= item.stock then
+            modfs_storage_save_integer("shop"..item.key.."Stock", item.stock)
+            item.prevStock = item.stock
+        end
+    end
+end
+
 hook_event(HOOK_ON_HUD_RENDER, hud_render)
+hook_event(HOOK_UPDATE, update_items)
