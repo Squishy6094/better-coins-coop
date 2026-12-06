@@ -36,13 +36,36 @@ hook_event(HOOK_ON_MODS_LOADED, on_mods_loaded)
 gMousePosX = 0
 gMousePosY = 0
 
+local prevLives = -1
 gMarioCoinRange = {}
 for i = 0, MAX_PLAYERS - 1 do
     gMarioCoinRange[i] = 0
 end
 local coinRangeHooks = {}
-local prevLives = -1
 local function mario_update_coin_range(m)
+    local livesClamp = math.clamp(m.numLives, 0, gLevelValues.maxLives)
+    if m.playerIndex == 0 and gBetterCoinValues.livesEnabled and prevLives ~= livesClamp then
+        if prevLives == -1 then
+            local noLivesReason = nil
+            if GAMEMODE_ACTIVE then
+                noLivesReason = "Gamemode"
+            elseif m.numLives >= 100 then
+                noLivesReason = "Started with 100 Lives"
+            else
+                m.numLives = modfs_storage_load_integer("lives", 4)
+            end
+            if noLivesReason then
+                gBetterCoinValues.livesEnabled = false
+                log_to_console("Better Coins: Lives Disabled for this session ("..noLivesReason..")", CONSOLE_MESSAGE_WARNING)
+            end
+            prevLives = m.numLives
+        end
+        if gBetterCoinValues.livesEnabled then
+            modfs_storage_save_integer("lives", m.numLives)
+        end
+        prevLives = livesClamp
+    end
+
     gMarioCoinRange[m.playerIndex] = 400 + math.sqrt(m.vel.x^2 + m.vel.y^2 + m.vel.z^2)
     if m.flags & MARIO_METAL_CAP ~= 0 then
         gMarioCoinRange[m.playerIndex] = gMarioCoinRange[m.playerIndex] * 2
@@ -58,23 +81,6 @@ local function mario_update_coin_range(m)
     end
     if not gNetworkPlayers[m.playerIndex].connected then
         gMarioCoinRange[m.playerIndex] = 0
-    end
-
-    -- Also save live count changes here because i'm lazy
-    local livesClamp = math.clamp(m.numLives, 0, gLevelValues.maxLives)
-    if m.playerIndex == 0 and gBetterCoinValues.livesEnabled and prevLives ~= livesClamp then
-        if prevLives == -1 then
-            -- Load 1ups if hack doesn't force it to 100
-            if m.numLives ~= 4 or GAMEMODE_ACTIVE then
-                gBetterCoinValues.livesEnabled = false
-            else
-                m.numLives = modfs_storage_load_integer("lives", 4)
-            end
-        end
-        if gBetterCoinValues.livesEnabled then
-            modfs_storage_save_integer("lives", m.numLives)
-        end
-        prevLives = livesClamp
     end
 end
 

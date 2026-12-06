@@ -20,6 +20,13 @@ _G.betterCoins = {
     add_cosmetic = add_cosmetic,
     hook_shopkeeper_context_dialog = hook_shopkeeper_context_dialog,
 
+    modfs_storage_save = modfs_storage_save,
+    modfs_storage_load = modfs_storage_load,
+    modfs_storage_save_integer = modfs_storage_save_integer,
+    modfs_storage_load_integer = modfs_storage_load_integer,
+    modfs_storage_save_bool = modfs_storage_save_bool,
+    modfs_storage_load_bool = modfs_storage_load_bool,
+
     -- Master Cap Funcs
     master_cap_init_level = master_cap_init_level,
     master_cap_get_merged_level_num = master_cap_get_merged_level_num,

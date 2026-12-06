@@ -521,7 +521,11 @@ if saveString then
     end
 end
 
+local modIndex = get_active_mod().index
 local function write_save_table()
+    if get_active_mod().index ~= modIndex then
+        return false
+    end
     saveData:erase(saveData.size)
     saveData:rewind()
     local saveString = ""
