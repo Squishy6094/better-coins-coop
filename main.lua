@@ -414,7 +414,7 @@ end
 local queueGameOverPunish = false
 local function level_init()
     if queueGameOverPunish then
-        reward_user_coins(-500)
+        reward_user_coins(math.min(-savedCoinCount*0.1, -50))
         queueGameOverPunish = false
     end
     save_coin_count()

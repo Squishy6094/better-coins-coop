@@ -364,7 +364,7 @@ local sLevelTable = {
     LEVEL_WMOTR,
     LEVEL_BOWSER_2,
     LEVEL_BOWSER_3,
-    LEVEL_TTM
+    LEVEL_TTM,
 }
 
 local isRomhack = false
@@ -414,39 +414,52 @@ local function check_mips()
     return count
 end
 
-gStarBehaviors = {
-    [id_bhvEyerokBoss] = function (bhvParams) return true end,
-    [id_bhvTreasureChestsJrb] = function (bhvParams) return true end,
-    [id_bhvTreasureChests] = function (bhvParams) return true end,
-    [id_bhvMerryGoRoundBooManager] = function (bhvParams) return true end,
-    [id_bhvBalconyBigBoo] = function (bhvParams) return true end,
-    [id_bhvBigChillBully] = function (bhvParams) return true end,
-    [id_bhvTuxiesMother] = function (bhvParams) return true end,
-    [id_bhvWigglerHead] = function (bhvParams) return true end,
-    [id_bhvKingBobomb] = function (bhvParams) return true end,
-    [id_bhvWhompKingBoss] = function (bhvParams) return true end,
-    [id_bhvBigBully] = function (bhvParams) return true end,
-    [id_bhvBigBullyWithMinions] = function (bhvParams) return true end,
-    [id_bhvMantaRay] = function (bhvParams) return true end,
-    [id_bhvCcmTouchedStarSpawn] = function (bhvParams) return true end,
-    [id_bhvSnowmansHead] = function (bhvParams) return true end,
-    [id_bhvJetStreamRingSpawner] = function (bhvParams) return true end,
-    [id_bhvGhostHuntBigBoo] = function (bhvParams) return true end,
-    [id_bhvUkikiCage] = function (bhvParams) return true end,
-    [id_bhvRacingPenguin] = function (bhvParams) return true end,
-    [id_bhvKoopaRaceEndpoint] = function (bhvParams) return true end,
+local function check_only_once(_, count)
+    return (count == 1)
+end
 
-    [id_bhvStar] = function (bhvParams) return true end,
-    [id_bhvSpawnedStar] = function (bhvParams) return true end,
-    [id_bhvHiddenStar] = function (bhvParams) return true end,
-    [id_bhvHiddenRedCoinStar] = function (bhvParams) return true end,
-    [id_bhvBowserCourseRedCoinStar] = function (bhvParams) return true end,
+local function check_big(bhvParams)
+    return (bhvParams & 0x00FF0000) ~= 0
+end
+
+local function check_big_only_once(...)
+    return (check_only_once(...) and check_big(...))
+end
+
+gStarBehaviors = {
+    [id_bhvEyerokBoss] = true,
+    [id_bhvTreasureChestsJrb] = true,
+    [id_bhvTreasureChests] = true,
+    [id_bhvMerryGoRoundBooManager] = true,
+    [id_bhvBalconyBigBoo] = true,
+    [id_bhvBigChillBully] = true,
+    [id_bhvTuxiesMother] = true,
+    [id_bhvWigglerHead] = true,
+    [id_bhvKingBobomb] = true,
+    [id_bhvWhompKingBoss] = true,
+    [id_bhvBigBully] = true,
+    [id_bhvBigBullyWithMinions] = true,
+    [id_bhvMantaRay] = true,
+    [id_bhvCcmTouchedStarSpawn] = true,
+    [id_bhvSnowmansHead] = true,
+    [id_bhvJetStreamRingSpawner] = true,
+    [id_bhvGhostHuntBigBoo] = true,
+    [id_bhvUkikiCage] = true,
+    [id_bhvRacingPenguin] = true,
+    [id_bhvKoopaRaceEndpoint] = true,
+
+    [id_bhvStar] = true,
+    [id_bhvSpawnedStar] = true,
+    [id_bhvHiddenStar] = true,
+    [id_bhvHiddenRedCoinStar] = true,
+    [id_bhvHiddenStarTrigger] = check_only_once,
+    [id_bhvBowserCourseRedCoinStar] = true,
 
     [id_bhvExclamationBox] = check_exclamation_box,
 
-    [id_bhvKlepto] = function (bhvParams) return (bhvParams & 0x00FF0000) ~= 0 end,
-    [id_bhvMrI] = function (bhvParams) return (bhvParams & 0x00FF0000) ~= 0 end,
-    [id_bhvFirePiranhaPlant] = function (bhvParams, count) return ((bhvParams & 0x00FF0000) ~= 0 and count == 1) end,
+    [id_bhvKlepto] = check_big,
+    [id_bhvMrI] = check_big,
+    [id_bhvFirePiranhaPlant] = check_big_only_once,
     [id_bhvUnagi] = function (bhvParams) return ((bhvParams >> 16) & 0xFF) == 1 end,
     [id_bhvToadMessage] = check_toad,
 
@@ -455,7 +468,7 @@ gStarBehaviors = {
 
 -- Check for common custom behaviors
 if get_id_from_behavior_name("bhvFlipswitch_Panel_MOP") then
-    gStarBehaviors[get_id_from_behavior_name("bhvFlipswitch_Panel_MOP")] = function (bhvParams, count) return ((bhvParams & 0x00FF0000) ~= 0 and count == 1) end
+    gStarBehaviors[get_id_from_behavior_name("bhvFlipswitch_Panel_MOP")] = check_only_once
 end
 
 local behaviorCounts = {}
@@ -468,9 +481,9 @@ local function check_bhv_for_star(behavior, bhvParams)
 
     bhvParams = bhvParams or 0
 
-    local result = gStarBehaviors[behavior](bhvParams, count)
+    local result = run_func_or_get_var(gStarBehaviors[behavior], bhvParams, count)
     if result and result ~= 0 then
-        --log_to_console("      "..get_behavior_name_from_id(behavior).." - "..tostring(result))
+        log_to_console("      "..get_behavior_name_from_id(behavior).." - "..tostring(result))
     end
 
     if result == true then return 1 end
@@ -482,7 +495,9 @@ end
 local function get_all_possible_level_stars(level)
     if isRomhack and level_is_vanilla_level(level) then return 0 end
     local stars = 0
+    local course = get_level_course_num(level)
 
+    log_to_console(get_level_name(course, level, 1))
     level_script_parse(level, function (_, bhvData, macroBhvIds, macroBhvArgs)
         if macroBhvIds and macroBhvArgs then
             for i, macroBhvId in pairs(macroBhvIds) do
@@ -495,7 +510,7 @@ local function get_all_possible_level_stars(level)
         end
     end)
 
-    if stars ~= 7 and gLevelValues.coinsRequiredForCoinStar > 0 and course_is_main_course(get_level_course_num(level)) then
+    if stars < 7 and gLevelValues.coinsRequiredForCoinStar > 0 and (course <= 15 and course > 0) then
         stars = stars + 1
     end
 
