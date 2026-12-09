@@ -26,8 +26,9 @@ An arcade mini-mode with the goal to collect as many coins as you can while your
     - Design Concepting
     - Boo Coin Sprites
 - Blocky.cmd 
-    - Master Cap Block Model
+    - Modeling
     - Level Script Parsing Base
+    - [Master Cap Composistion](https://youtu.be/QHXUoT8KMVM)
 - ItsMamaMoon
     - Pink Clouds Skybox
 - Andrea / Cube6
