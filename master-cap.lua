@@ -1202,6 +1202,24 @@ local function on_pause_exit()
     end
 end
 
+-- Emulate water around master cap switch since water boxes are too jank
+local function emulate_water(x, z, waterLevel)
+    if gNetworkPlayers[0].currLevelNum ~= LEVEL_MASTER_CAP_STAGE then
+        return waterLevel
+    end
+    local y = 4180
+    for i = 0, MAX_PLAYERS - 1 do
+        if gMarioStates[i].pos.x == x and gMarioStates[i].pos.z == z then
+            y = gMarioStates[i].pos.y
+            break
+        end
+    end
+    local _, floor = find_floor(x, y, z)
+    if floor.type == SURFACE_WATER then
+        return 4080
+    end
+end
+
 hook_event(HOOK_ON_SYNC_VALID, on_sync)
 hook_event(HOOK_UPDATE, master_cap_update)
 hook_event(HOOK_ON_HUD_RENDER_BEHIND, master_cap_render)
@@ -1214,3 +1232,4 @@ hook_event(HOOK_ON_PAUSE_EXIT, on_pause_exit)
 hook_event(HOOK_ON_ADD_SURFACE, add_surface)
 hook_event(HOOK_ON_SEQ_LOAD, on_seq_load)
 hook_event(HOOK_ON_EXIT, update_save)
+hook_event(HOOK_ON_FIND_WATER_LEVEL, emulate_water)

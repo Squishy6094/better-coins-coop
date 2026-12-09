@@ -6409,6 +6409,43 @@ Gfx master_cap_stage_dl_Water_Box_Mesh_mesh_layer_5_tri_0[] = {
 	gsSPEndDisplayList(),
 };
 
+Vtx master_cap_stage_dl_Water_Box_Mesh_Fake_mesh_layer_5_vtx_cull[8] = {
+	{{{-792, -8079, 1436}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
+	{{{-792, 0, 1436}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
+	{{{-792, 0, -1386}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
+	{{{-792, -8079, -1386}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
+	{{{792, -8079, 1436}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
+	{{{792, 0, 1436}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
+	{{{792, 0, -1386}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
+	{{{792, -8079, -1386}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
+};
+
+Vtx master_cap_stage_dl_Water_Box_Mesh_Fake_mesh_layer_5_vtx_0[14] = {
+	{{{-792, 0, 1245}, 0, {-16, 1008}, {0x00, 0x7F, 0x00, 0xFF}}},
+	{{{792, 0, -1386}, 0, {1008, -16}, {0x00, 0x7F, 0x00, 0xFF}}},
+	{{{-792, 0, -1386}, 0, {-16, -16}, {0x00, 0x7F, 0x00, 0xFF}}},
+	{{{792, 0, 1245}, 0, {1008, 1008}, {0x00, 0x7F, 0x00, 0xFF}}},
+	{{{-524, 0, 1381}, 0, {-16, 1008}, {0x00, 0x7F, 0x00, 0xFF}}},
+	{{{491, 0, 1392}, 0, {1008, 1008}, {0x00, 0x7F, 0x00, 0xFF}}},
+	{{{491, 0, 1392}, 0, {1008, 1008}, {0x00, 0x78, 0x29, 0xFF}}},
+	{{{-524, 0, 1381}, 0, {-16, 1008}, {0x00, 0x78, 0x29, 0xFF}}},
+	{{{-446, -16, 1432}, 0, {-16, 1008}, {0x00, 0x78, 0x29, 0xFF}}},
+	{{{381, -16, 1436}, 0, {1008, 1008}, {0x00, 0x78, 0x29, 0xFF}}},
+	{{{381, -16, 1436}, 0, {1008, 1008}, {0xFF, 0x00, 0x7F, 0xFF}}},
+	{{{-446, -16, 1432}, 0, {-16, 1008}, {0xFF, 0x00, 0x7F, 0xFF}}},
+	{{{-446, -8079, 1432}, 0, {-16, 1008}, {0xFF, 0x00, 0x7F, 0xFF}}},
+	{{{381, -8079, 1436}, 0, {1008, 1008}, {0xFF, 0x00, 0x7F, 0xFF}}},
+};
+
+Gfx master_cap_stage_dl_Water_Box_Mesh_Fake_mesh_layer_5_tri_0[] = {
+	gsSPVertex(master_cap_stage_dl_Water_Box_Mesh_Fake_mesh_layer_5_vtx_0 + 0, 14, 0),
+	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
+	gsSP2Triangles(3, 0, 4, 0, 3, 4, 5, 0),
+	gsSP2Triangles(6, 7, 8, 0, 6, 8, 9, 0),
+	gsSP2Triangles(10, 11, 12, 0, 10, 12, 13, 0),
+	gsSPEndDisplayList(),
+};
+
 Vtx master_cap_stage_dl_Water_Box_Mesh_001_mesh_layer_5_vtx_cull[8] = {
 	{{{-600, 0, 600}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
 	{{{-600, 0, 600}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
@@ -6430,43 +6467,6 @@ Vtx master_cap_stage_dl_Water_Box_Mesh_001_mesh_layer_5_vtx_0[4] = {
 Gfx master_cap_stage_dl_Water_Box_Mesh_001_mesh_layer_5_tri_0[] = {
 	gsSPVertex(master_cap_stage_dl_Water_Box_Mesh_001_mesh_layer_5_vtx_0 + 0, 4, 0),
 	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
-	gsSPEndDisplayList(),
-};
-
-Vtx master_cap_stage_dl_Water_Box_Mesh_002_mesh_layer_5_vtx_cull[8] = {
-	{{{-792, -8079, 1436}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
-	{{{-792, 0, 1436}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
-	{{{-792, 0, -1386}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
-	{{{-792, -8079, -1386}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
-	{{{792, -8079, 1436}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
-	{{{792, 0, 1436}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
-	{{{792, 0, -1386}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
-	{{{792, -8079, -1386}, 0, {0, 0}, {0x00, 0x00, 0x00, 0x00}}},
-};
-
-Vtx master_cap_stage_dl_Water_Box_Mesh_002_mesh_layer_5_vtx_0[14] = {
-	{{{-792, 0, 1245}, 0, {-16, 1008}, {0x00, 0x7F, 0x00, 0xFF}}},
-	{{{792, 0, -1386}, 0, {1008, -16}, {0x00, 0x7F, 0x00, 0xFF}}},
-	{{{-792, 0, -1386}, 0, {-16, -16}, {0x00, 0x7F, 0x00, 0xFF}}},
-	{{{792, 0, 1245}, 0, {1008, 1008}, {0x00, 0x7F, 0x00, 0xFF}}},
-	{{{-524, 0, 1381}, 0, {-16, 1008}, {0x00, 0x7F, 0x00, 0xFF}}},
-	{{{491, 0, 1392}, 0, {1008, 1008}, {0x00, 0x7F, 0x00, 0xFF}}},
-	{{{491, 0, 1392}, 0, {1008, 1008}, {0x00, 0x78, 0x29, 0xFF}}},
-	{{{-524, 0, 1381}, 0, {-16, 1008}, {0x00, 0x78, 0x29, 0xFF}}},
-	{{{-446, -16, 1432}, 0, {-16, 1008}, {0x00, 0x78, 0x29, 0xFF}}},
-	{{{381, -16, 1436}, 0, {1008, 1008}, {0x00, 0x78, 0x29, 0xFF}}},
-	{{{381, -16, 1436}, 0, {1008, 1008}, {0xFF, 0x00, 0x7F, 0xFF}}},
-	{{{-446, -16, 1432}, 0, {-16, 1008}, {0xFF, 0x00, 0x7F, 0xFF}}},
-	{{{-446, -8079, 1432}, 0, {-16, 1008}, {0xFF, 0x00, 0x7F, 0xFF}}},
-	{{{381, -8079, 1436}, 0, {1008, 1008}, {0xFF, 0x00, 0x7F, 0xFF}}},
-};
-
-Gfx master_cap_stage_dl_Water_Box_Mesh_002_mesh_layer_5_tri_0[] = {
-	gsSPVertex(master_cap_stage_dl_Water_Box_Mesh_002_mesh_layer_5_vtx_0 + 0, 14, 0),
-	gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
-	gsSP2Triangles(3, 0, 4, 0, 3, 4, 5, 0),
-	gsSP2Triangles(6, 7, 8, 0, 6, 8, 9, 0),
-	gsSP2Triangles(10, 11, 12, 0, 10, 12, 13, 0),
 	gsSPEndDisplayList(),
 };
 
@@ -6893,6 +6893,17 @@ Gfx master_cap_stage_dl_Water_Box_Mesh_mesh_layer_5[] = {
 	gsSPEndDisplayList(),
 };
 
+Gfx master_cap_stage_dl_Water_Box_Mesh_Fake_mesh_layer_5[] = {
+	gsSPClearGeometryMode(G_LIGHTING),
+	gsSPVertex(master_cap_stage_dl_Water_Box_Mesh_Fake_mesh_layer_5_vtx_cull + 0, 8, 0),
+	gsSPSetGeometryMode(G_LIGHTING),
+	gsSPCullDisplayList(0, 7),
+	gsSPDisplayList(mat_master_cap_stage_dl_sm64_water_mat),
+	gsSPDisplayList(master_cap_stage_dl_Water_Box_Mesh_Fake_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_master_cap_stage_dl_sm64_water_mat),
+	gsSPEndDisplayList(),
+};
+
 Gfx master_cap_stage_dl_Water_Box_Mesh_001_mesh_layer_5[] = {
 	gsSPClearGeometryMode(G_LIGHTING),
 	gsSPVertex(master_cap_stage_dl_Water_Box_Mesh_001_mesh_layer_5_vtx_cull + 0, 8, 0),
@@ -6900,17 +6911,6 @@ Gfx master_cap_stage_dl_Water_Box_Mesh_001_mesh_layer_5[] = {
 	gsSPCullDisplayList(0, 7),
 	gsSPDisplayList(mat_master_cap_stage_dl_sm64_water_mat),
 	gsSPDisplayList(master_cap_stage_dl_Water_Box_Mesh_001_mesh_layer_5_tri_0),
-	gsSPDisplayList(mat_revert_master_cap_stage_dl_sm64_water_mat),
-	gsSPEndDisplayList(),
-};
-
-Gfx master_cap_stage_dl_Water_Box_Mesh_002_mesh_layer_5[] = {
-	gsSPClearGeometryMode(G_LIGHTING),
-	gsSPVertex(master_cap_stage_dl_Water_Box_Mesh_002_mesh_layer_5_vtx_cull + 0, 8, 0),
-	gsSPSetGeometryMode(G_LIGHTING),
-	gsSPCullDisplayList(0, 7),
-	gsSPDisplayList(mat_master_cap_stage_dl_sm64_water_mat),
-	gsSPDisplayList(master_cap_stage_dl_Water_Box_Mesh_002_mesh_layer_5_tri_0),
 	gsSPDisplayList(mat_revert_master_cap_stage_dl_sm64_water_mat),
 	gsSPEndDisplayList(),
 };
