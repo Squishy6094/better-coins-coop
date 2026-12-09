@@ -1214,8 +1214,13 @@ local function emulate_water(x, z, waterLevel)
             break
         end
     end
-    local _, floor = find_floor(x, y, z)
+    local floorHeight, floor = find_floor(x, y, z)
     if floor and floor.type == SURFACE_WATER then
+        if floorHeight > 5100 then
+            local heightDist = 1 - (floorHeight - 5100)/200
+            -- 5310 at top, 5200 at buttom
+            return 5310 - heightDist*120
+        end
         return 4080
     end
 end
