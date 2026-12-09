@@ -1215,7 +1215,7 @@ local function emulate_water(x, z, waterLevel)
         end
     end
     local _, floor = find_floor(x, y, z)
-    if floor.type == SURFACE_WATER then
+    if floor and floor.type == SURFACE_WATER then
         return 4080
     end
 end
