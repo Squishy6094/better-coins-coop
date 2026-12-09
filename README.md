@@ -44,3 +44,7 @@ In `/textures` run
 ```
 ./venv/bin/python ./convert_skybox.py
 ```
+
+## Sources
+- https://opengameart.org/content/old-brick-wall-texture
+- https://binbun3d.itch.io/retrourban-free

@@ -61,7 +61,7 @@ local function mario_update_coin_range(m)
             prevLives = m.numLives
         end
         if gBetterCoinValues.livesEnabled then
-            modfs_storage_save_integer("lives", m.numLives)
+            modfs_storage_save_integer("lives", livesClamp)
         end
         prevLives = livesClamp
     end

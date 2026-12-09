@@ -1143,7 +1143,7 @@ for i = 0, 63 do
     if #hex < 2 then
         hex = "0"..hex
     end
-    skyboxReplace["ccm_skybox_texture_000" .. hex] = get_texture_info("pink_cloud_sky." .. string.format("%02d", i))
+    skyboxReplace["ccm_skybox_texture_000" .. hex] = get_texture_info("master_cap_sky." .. string.format("%02d", i))
 end
 local function on_level_init()
     update_save() -- Just update save here i'm too lazyy

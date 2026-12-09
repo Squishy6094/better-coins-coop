@@ -7,7 +7,7 @@ from PIL.Image import Resampling
 # Modified by Agent X.
 # Double Modified by Squishy for Better Coins
 
-in_fn_id = "./skyboxes/pink_cloud_sky.png"
+in_fn_id = "./skyboxes/master_cap_sky.png"
 tile_count = 64
 use_alt_tile_ratio = True
 tile_len_ratio = 1 / 8 * 32 / 31 if use_alt_tile_ratio else 1 / 8
