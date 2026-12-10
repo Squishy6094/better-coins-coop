@@ -304,8 +304,8 @@ local function bhv_yoshi_cutscene_bomb_loop(o)
         cur_obj_scale(1 + (o.oTimer / 5))
         if o.oTimer >= 7 then
             local p = gPlayerSyncTable[m.playerIndex]
-            local rewardCoins = 100 * (gBetterCoinValues.numCoinsToLife or 50)
-            local rewardCoinsSub = 5 * (gBetterCoinValues.numCoinsToLife or 50)
+            local rewardCoins = 5000
+            local rewardCoinsSub = 100
             if m.playerIndex == 0 and not p.blewUpYoshi then
                 reward_user_coins(rewardCoins - rewardCoinsSub)
             end

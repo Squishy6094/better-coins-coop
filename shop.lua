@@ -145,37 +145,15 @@ local shopItems = {
         end,
     },
     {
-        name = "Special Triple Jump",
+        name = "Special Pendant",
         type = "Movement",
         key = "specialTripleJump",
         stockDefault = 1,
-        coins = 100 * (gBetterCoinValues.numCoinsToLife or 50),
-        texture = function(item, x, y)
-            return sSecretTextures[math.round(get_global_timer()*0.5)%(#sSecretTextures) + 1]
-        end,
+        coins = 5000,
+        texture = get_texture_info("yoshi_pendant"),
         color = function(item)
-            if item.stock ~= 0 then
-                return {
-                    r = 255,
-                    g = 255,
-                    b = 255,
-                    a = 255
-                }
-            elseif gMarioStates[0].specialTripleJump ~= 0 then
-                return {
-                    r = 100,
-                    g = 255,
-                    b = 100,
-                    a = 255
-                }
-            else
-                return {
-                    r = 255,
-                    g = 100,
-                    b = 100,
-                    a = 255
-                }
-            end
+            local color = (item.stock ~= 0 or gMarioStates[0].specialTripleJump ~= 0) and 255 or 150
+            return { r = color, g = color, b = color, a = 255 }
         end,
         description = function(item)
             desc = "A trinket from a green dinosaur\nfella that grants the wearer an\nenhanced Triple Jump that's immune\nto fall damage and packed with a\npretty sparkle!\n\n"
@@ -189,9 +167,7 @@ local shopItems = {
         before_interact = function(item)
             if item.stock == 0 then
                 gMarioStates[0].specialTripleJump = gMarioStates[0].specialTripleJump == 1 and 0 or 1
-                play_sound(gMarioStates[0].specialTripleJump and SOUND_MENU_CAMERA_ZOOM_IN or SOUND_MENU_CAMERA_ZOOM_OUT, gGlobalSoundSource)
                 play_sound_with_freq_scale(SOUND_MENU_CLICK_FILE_SELECT, gGlobalSoundSource, 0.9 + gMarioStates[0].specialTripleJump*0.2)
-                
                 return
             end
             return true
@@ -258,12 +234,7 @@ local function init_shop_items()
             end,
             color = function(item)
                 local color = (item.stock ~= 0 or gPlayerSyncTable[0].cosmeticActive == id) and 255 or 150
-                return {
-                    r = color,
-                    g = color,
-                    b = color,
-                    a = 255
-                }
+                return { r = color, g = color, b = color, a = 255 }
             end,
             description = function(item)
                 local desc = data.desc.."\n\n"
