@@ -221,6 +221,7 @@ local function init_shop_items()
     -- Add Cosmetics automatically
     for id, data in ipairs(cosmeticList) do
         add_shop_item({
+            fromMod = data.fromMod,
             name = data.name,
             type = "Cosmetic",
             key = "cosmetic"..data.key,

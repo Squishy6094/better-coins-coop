@@ -31,7 +31,9 @@ romhackData = {
     ["bettercoins"] = {
         [LEVEL_MASTER_CAP_STAGE] = {
             [1] = {
-                masterCap = {x = -6700, y = 400, z = -900, yaw = 0x4000}
+                masterCap = {x = -6700, y = 400, z = -900, yaw = 0x4000},
+                retroSecret = {x = 3950, y = 6100, z = -4250},
+                scarecrow = 0,
             }
         }
     },

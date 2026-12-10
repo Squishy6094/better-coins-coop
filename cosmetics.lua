@@ -291,8 +291,13 @@ cosmeticList = {
 }
 
 -- Adds a cosmetic to the shop, running the associated hooks and restricting use of other cosmetics while active
+local betterCoinsModIndex = get_active_mod().index
 function add_cosmetic(cosmetic)
     if not cosmetic then return end
+    local mod = get_active_mod()
+    if not cosmetic.fromMod and mod.index ~= betterCoinsModIndex then
+        cosmetic.fromMod = mod.name
+    end
     if not cosmetic.texture then cosmetic.texture = TEX_COSMETIC_DEFAULT end
     table.insert(cosmeticList, cosmetic)
 end
