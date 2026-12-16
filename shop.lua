@@ -19,9 +19,9 @@ local shopItems = {
         name = "1up Mushroom",
         type = "Consumable",
         key = "1up",
-        coins = function(item)
-            return gBetterCoinValues.numCoinsToLife*0.5 
-        end,
+        coins = 50,
+        stockDefault = 5,
+        restockTime = 600,
         texture = get_texture_info("mushroom_1up_seg3_texture_03029628"),
         description = function(item)
             local desc = "A green 'shroom that'll up your\nLife Counter by 1, it'll save you\nthe walk back if you got one to\nspare!"
