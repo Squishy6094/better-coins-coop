@@ -311,7 +311,7 @@ end
 
 local function get_mario_state(m) return m end
 local function run_cosmetic_func(m, hook, ...)
-    if not m then return end
+    if not m or is_player_active(m) == 0 then return end
     local cosmetic = gPlayerSyncTable[m.playerIndex].cosmeticActive
     if cosmetic == 0 then return end
     if cosmeticList[cosmetic] and cosmeticList[cosmetic].hooks and cosmeticList[cosmetic].hooks[hook] then
