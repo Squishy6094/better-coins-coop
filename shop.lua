@@ -323,7 +323,7 @@ local shakeTimer = 0
 
 -- Rewards the local player with a given amount of coins, these coins go directly into the user coin counter rather than the level's coin counter
 function reward_user_coins(amount)
-    savedCoinCount = savedCoinCount + amount
+    savedCoinCount = savedCoinCount + math.round(amount)
     coinCountShowTimer = 60
 end
 

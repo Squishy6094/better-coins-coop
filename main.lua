@@ -6,7 +6,7 @@
     - run end hud logic outside outside of action 
 ]]
 
-savedCoinCount = modfs_storage_load_integer("coins", 0)
+savedCoinCount = math.round(modfs_storage_load_integer("coins", 0))
 log_to_console("Better Coins: User Coins - " .. tostring(savedCoinCount))
 savedCoinCountStart = savedCoinCount
 
