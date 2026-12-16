@@ -1183,6 +1183,23 @@ hook_coins_behavior(id_bhvWfElevatorTowerPlatform, false, bhv_offset_tower, upda
 -- Handle Master Cap Door
 E_MODEL_MASTER_DOOR = smlua_model_util_get_id("master_door_geo")
 
+function bhv_master_door_glow_scale(node, matStackIndex)
+    local asSwitchNode = cast_graph_node(node.next)
+    local o = geo_get_current_object()
+    local toNode = 0
+    local scaleTarget = 0
+    if o.oAction ~= 0 then
+        local frame = o.header.gfx.animInfo.animFrame
+        if frame < 50 then
+            scaleTarget = math.clamp(frame/10, 0, 1)
+        else
+            scaleTarget = math.clamp(1 - (frame - 60)/10, 0, 1)
+        end
+    end
+
+    asSwitchNode.scale = math.lerp(asSwitchNode.scale, scaleTarget + math.sin(get_global_timer()/5)*0.05, 0.2)
+end
+
 local setDoorTrans = false
 local function master_door_on_screen_trans(type)
     local m = gMarioStates[0] ---@type MarioState
