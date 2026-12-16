@@ -521,9 +521,8 @@ if saveString then
     end
 end
 
-local modIndex = get_active_mod().index
 local function write_save_table()
-    if get_active_mod().index ~= modIndex then
+    if get_active_mod().index ~= MOD_INDEX then
         return false
     end
     saveData:erase(saveData.size)

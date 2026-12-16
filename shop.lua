@@ -192,11 +192,10 @@ local function setup_item(item)
     end
 end
 
-local betterCoinsModIndex = get_active_mod().index
 function add_shop_item(item)
     if not item then return end
     local mod = get_active_mod()
-    if not item.fromMod and mod.index ~= betterCoinsModIndex then
+    if not item.fromMod and mod.index ~= MOD_INDEX then
         item.fromMod = mod.name
     end
     setup_item(item)

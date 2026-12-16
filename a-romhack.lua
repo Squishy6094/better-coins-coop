@@ -1,6 +1,7 @@
 LEVEL_MASTER_CAP_STAGE = level_register("level_master_cap_stage_entry", COURSE_MAX, "Master Cap in Paradise", "master_cap_stage", 28000, 0x28, 0x28, 0x28)
 
 CURR_ROMHACK = "sm64"
+MOD_INDEX = get_active_mod().index
 GAMEMODE_ACTIVE = false
 
 for i in pairs(gActiveMods) do
