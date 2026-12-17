@@ -1,42 +1,60 @@
 # Better Coins
-Overhauls coin collecting in Super Mario 64 to make it satisfying and rewarding rather than a chore.
+Overhauls coin collecting in Super Mario 64 to make it satisfying and rewarding rather than a chore, along with post-game content and a shop to act as extra goals!
+
+## Coin Modifications
+
+Coins now magnitize to Mario, with the distance being dependant on multiple cases and stacking if multiple apply:
+
+| Case | Distance / Effect |
+| --- | --- |
+| Base | 400 + Mario's Speed |
+| Metal Cap | x2 |
+| Vanish Cap | Allows attracting coins through walls |
+| Wing Cap Flying | x1.25 |
+| Swimming | x1.25 |
+| Riding Shell | x1.25 |
+###### In-Game units used for measurements
 
 ## Vanilla Modifications / Quality of Life
 
-While the main attraction is how coins are signicantly easier to collect, a lot of things have been changed to improve the coins collecting expireince!
-
-While a lot is changed, one of the main goals is to not make everything feel vanilla and prevent detrimental interactions. 
-
-### Behavior Modifications
-A majority of object behaviors have been modified to either:
-- Allow using completed objectives as a means for coins
-- Give non-rewarding enemies coins
-- Remove inconsistencies and niche mechanics
-- Ensure that you're rewarded for 'winning' an interaction
+A lot of mechanic changed were made to improve the coins collecting expireince! But one of the main goals is to make every modification feel as vanilla as possible while preventing detrimental interactions. You can see the full list of Modified Behaviors below.
+<details>
+<summary>Behavior Modifications</summary>
+(WIP, list each behavior change individually)
+</details>
 
 ## Master Cap Challenge
-After collecting all the stars, you're able to run the Master Cap Challenge!
+After collecting all the castle stars and defeating Bowser, you're able to access Master Cap in Paradise! This introdujces the Master Cap, An arcade styled high-score mode that combines all three caps with the goal to collect as many coins as you can while your cap still lasts, putting your knowlage of new and existing levels and mechanics to the test!
 
-An arcade mini-mode with the goal to collect as many coins as you can while your cap still lasts, putting your knowlage of new and existing mechanics to the test!
+## Compatibility
+Better Coins aims to be compatible with every single other Romhack/Gamemode*, so you never have to worry about turning off the mod and missing out on coin collection progress!
+
+### Romhacks
+If Better Coins detects a Romhack, it will count how many stars are avalible in each level. This check is shown on the Star Tracker and used as a check for the Master Cap Stage to appear.
+
+In a majority of Romhacks, both Total Star Count and Better Coins Objects Spawns are automated. Please report any unusual object spawns and incorrect romhack star counts via the Issues tab!
+
+### Gamemodes
+If Better Coins detects a Gamemode, it will remove all post-game content to prevent unintended access to certain areas. 
+
+It is encouraged that gamemode developers make use of `betterCoins.reward_user_coins` to reward players for winning matches, and to either manually spawn or use Better Coins' romhack info system to add a Shopkeeper to thier lobbies!
 
 ## Credits
 - Squishy6094
     - Lead Developer
 - Shell_x33 
     - Design Concepting
-    - Boo Coin Sprites
+    - Boo Coin Textures
 - Blocky.cmd 
     - Modeling
     - Level Script Parsing Base
     - [Master Cap Composistion](https://youtu.be/QHXUoT8KMVM)
 - ItsMamaMoon
-    - Pink Clouds Skybox
+    - Master Cap Skybox
 - Andrea / Cube6
     - JP Red Coin Audio Design/Editing
 - Squishy Workshop Community
     - Active Playtesting and Feedback
-
-
 
 ## Tools
 
@@ -47,5 +65,5 @@ In `/textures` run
 ```
 
 ## Sources
-- https://opengameart.org/content/old-brick-wall-texture
-- https://binbun3d.itch.io/retrourban-free
+- [Render96 Texture Pack](https://github.com/pokeheadroom/RENDER96-HD-TEXTURE-PACK)
+- [RetroUrban](https://binbun3d.itch.io/retrourban-free)
