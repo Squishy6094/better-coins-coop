@@ -8,11 +8,11 @@ Coins now magnitize to Mario, with the distance being dependant on multiple case
 | Case | Distance / Effect |
 | --- | --- |
 | Base | 400 + Mario's Speed |
-| Metal Cap | x2 |
-| Vanish Cap | Allows attracting coins through walls |
-| Wing Cap Flying | x1.25 |
-| Swimming | x1.25 |
 | Riding Shell | x1.25 |
+| Swimming | x1.25 |
+| Wing Cap Flying | x1.25 |
+| Vanish Cap | Attracts coins through walls |
+| Metal Cap | x2 |
 ###### In-Game units used for measurements
 
 ## Vanilla Modifications / Quality of Life
