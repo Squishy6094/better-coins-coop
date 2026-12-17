@@ -56,7 +56,7 @@ It is encouraged that gamemode developers make use of `betterCoins.reward_user_c
     - [Master Cap Composistion](https://youtu.be/QHXUoT8KMVM)
 - ItsMamaMoon
     - Master Cap Skybox
-- Keypress2000
+- PancakesSM64
     - Boo Coin Switch Jingle
 - Andrea / Cube6
     - JP Red Coin Audio Design/Editing
