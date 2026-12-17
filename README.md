@@ -46,9 +46,9 @@ It is encouraged that gamemode developers make use of `betterCoins.reward_user_c
     - Design Concepting
     - Boo Coin Textures
 - OneCalledRPG
-    - Shop Item Assets
+    - Shop Item Sprites
 - Denpakai32
-    - Scarecrow
+    - Scarecrow Model
     - Shopkeeper Model
 - Blocky.cmd 
     - Modeling
