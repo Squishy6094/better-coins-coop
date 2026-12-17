@@ -732,7 +732,7 @@ local function on_sync()
     -- Spawn Door
     local masterDoorSpawn = master_cap_get_spawn("masterDoor", spawn_req_master_door, levelNum, areaNum, nil, np.currLevelNum ~= gLevelValues.exitCastleLevel or master_cap_spawn_exists("masterDoor"))
     if not doorCheck and masterDoorSpawn then
-        spawn_sync_object_if_not_exist(id_bhvDoor, E_MODEL_MASTER_DOOR, masterDoorSpawn.x, masterDoorSpawn.y, masterDoorSpawn.z, function(o)
+        spawn_sync_object_if_not_exist(id_bhvDoorWarp, E_MODEL_MASTER_DOOR, masterDoorSpawn.x, masterDoorSpawn.y, masterDoorSpawn.z, function(o)
             o.oFaceAnglePitch = 0
             o.oFaceAngleYaw = masterDoorSpawn.yaw or 0
             o.oFaceAngleRoll = 0
