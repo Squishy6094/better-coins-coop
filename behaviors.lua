@@ -416,7 +416,7 @@ hook_coins_behavior(id_bhvSmallWhomp, false, bhv_whomp_init, bhv_whomp_loop)
 
 ---@param o Object
 local function thwomp_break_init(o)
-    o.oHealth = 5
+    o.oHealth = 3
     o.oThwompPrevAngle = o.oFaceAngleYaw
     network_init_object(o, true, {
         "oAction",
@@ -451,7 +451,7 @@ local function thwomp_break_loop(o)
             o.oThwompHitstun = o.oThwompHitstun + 30
             o.oThwompRandomTimer = o.oThwompRandomTimer + 30
             spawn_triangle_break_particles(5, 138, 1.0, 4);
-            play_sound_with_freq_scale(SOUND_OBJ_THWOMP, o.header.gfx.cameraToObject, 1 + (5 - o.oHealth)/5*0.3)
+            play_sound_with_freq_scale(SOUND_OBJ_THWOMP, o.header.gfx.cameraToObject, 1 + (3 - o.oHealth)/3*0.3)
         end
     else
         spawn_coin_spawner(o, 10, true)
@@ -461,7 +461,7 @@ local function thwomp_break_loop(o)
     end
 
     if o.oThwompHitstun > 0 then
-        o.oMoveAngleYaw = o.oThwompPrevAngle + math.sin(o.oThwompHitstun/3)*0x1000*(5 - o.oHealth)/5*o.oThwompHitstun/30
+        o.oMoveAngleYaw = o.oThwompPrevAngle + math.sin(o.oThwompHitstun/3)*0x1000*(3 - o.oHealth)/3*o.oThwompHitstun/30
         o.oThwompHitstun = o.oThwompHitstun - 1
     else
         o.oThwompPrevAngle = o.oMoveAngleYaw
@@ -533,14 +533,15 @@ hook_coins_behavior(id_bhvBowser, false, bhv_bowser_init_loot, bhv_bowser_spawn_
 
 ---@param o Object
 local function bhv_chest_loot_init(o)
-    o.oNumLootCoins = o.oBehParams2ndByte
+    obj_init_custom_coins(o, o.oBehParams2ndByte)
 end
 
 ---@param o Object
 local function bhv_chest_loot_loop(o)
-    if (o.parentObj.oTreasureChestCurrentAnswer - 1) == o.oBehParams2ndByte and o.oNumLootCoins > 0 then
-        spawn_coin_spawner(o, o.oNumLootCoins, true, 0, 100, 0)
-        o.oNumLootCoins = 0
+    if (o.parentObj.oTreasureChestCurrentAnswer - 1) == o.oBehParams2ndByte and o.oCustomCoins > 0 then
+        spawn_coin_spawner(o, o.oCustomCoins, true, 0, 100, 0)
+        o.oCustomCoins = 0
+        set_object_respawn_info_bits(o, 1)
     end
 end
 
@@ -548,7 +549,7 @@ hook_coins_behavior(id_bhvTreasureChestBottom, false, bhv_chest_loot_init, bhv_c
 
 ---@param o Object
 local function breakable_wall_coins_init(o)
-    o.oCustomCoins = 10
+    obj_init_custom_coins(o, 10)
 end
 
 ---@param o Object
@@ -562,6 +563,7 @@ local function breakable_wall_coins_loop(o)
     if o.oBreakableWallForce == 1 and o.oCustomCoins > 0 then
         spawn_coin_spawner(o, 10, true)
         o.oCustomCoins = 0
+        set_object_respawn_info_bits(o, 1)
     end
 end
 
@@ -637,7 +639,7 @@ hook_coins_behavior(id_bhvHidden1upInPole, false, nil, bhv_1up_hidden_in_pole_lo
 
 ---@param o Object
 function bhv_purple_switch_coins_init(o)
-    o.oCustomCoins = o.oBehParams & 0x100 == 0 and 3 or o.oCustomCoins
+    obj_init_custom_coins(o, 3)
     network_init_object(o, false, {
         "oAction",
         "oTimer",
@@ -765,7 +767,7 @@ hook_coins_behavior(id_bhvBigSnowmanWhole, false, bhv_merged_acts_delete)
 
 ---@param o Object
 local function bhv_water_pillar_init(o)
-    o.oCustomCoins = gLevelValues.numCoinsToLife
+    o.oCustomCoins = 100
 end
 
 ---@param o Object
@@ -928,8 +930,9 @@ hook_coins_behavior(id_bhvWoodenPost, false, nil, bhv_wooden_post_loop)
 ---@param o Object
 local function bhv_exclamation_box_edit_contents(o)
     local m = nearest_mario_state_to_object(o)
+    -- Fuck pity coin boxes
     if o.oBehParams2ndByte == 4 then
-        o.oBehParams2ndByte = 1
+        o.oBehParams2ndByte = 5
     end
     if m and mario_master_cap_active(m) then
         -- Edit cap boxes to be 10 coins
@@ -1104,18 +1107,6 @@ local function bhv_ghost_coin_loop(o)
 end
 
 hook_coins_behavior(id_bhvHiddenBlueCoin, true, bhv_ghost_coin_init, bhv_ghost_coin_loop)
-
-local function update_dynos(name, enabled)
-    E_MODEL_BOO_COIN = smlua_model_util_get_id("boo_coin_geo")
-    log_to_console(tostring(E_MODEL_BOO_COIN))
-    local o = obj_get_first_with_behavior_id(id_bhvHiddenBlueCoin)
-    while o ~= nil do
-        obj_set_model_extended(o, E_MODEL_BOO_COIN)
-        o = obj_get_next_with_same_behavior_id(o)
-    end
-end
-
-hook_event(HOOK_ON_DYNOS_PACK_TOGGLED, update_dynos)
 
 local function bhv_boo_coin_switch_delete(o)
 
