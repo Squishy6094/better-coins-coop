@@ -20,7 +20,10 @@ Coins now magnitize to Mario, with the distance being dependant on multiple case
 A lot of mechanic changed were made to improve the coins collecting expireince! But one of the main goals is to make every modification feel as vanilla as possible while preventing detrimental interactions. You can see the full list of Modified Behaviors below.
 <details>
 <summary>Behavior Modifications</summary>
-(WIP, list each behavior change individually)
+- Moneybag
+    - Has a total of 15 coins rather than 5
+    - Spits out a with every jump, up to 10 coins
+    - Drops remaining coins on death 
 </details>
 
 ## Master Cap Challenge
