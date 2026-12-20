@@ -75,7 +75,7 @@ Gfx mat_revert_rainbow_trail_Rainbow[] = {
 	gsSPEndDisplayList(),
 };
 
-Gfx rainbow_trail_dl_003_mesh_layer_0[] = {
+Gfx rainbow_trail_dl_003_mesh_layer_0_with_revert[] = {
 	gsSPDisplayList(mat_rainbow_trail_Rainbow),
 	gsSPDisplayList(rainbow_trail_dl_003_mesh_layer_0_tri_0),
 	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
