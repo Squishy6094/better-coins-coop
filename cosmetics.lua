@@ -1,5 +1,6 @@
 local E_MODEL_FLOWER = smlua_model_util_get_id("unused_flower_geo")
 local E_MODEL_TRANS_CLOUD = smlua_model_util_get_id("trans_cloud_geo")
+local E_MODEL_RAINBOW_TRAIL = smlua_model_util_get_id("rainbow_trail_geo")
 
 local TEX_COSMETIC_DEFAULT = get_texture_info("cosmetic_default")
 local TEX_COSMETIC_RAINBOW = get_texture_info("cosmetic_rainbow")
@@ -88,6 +89,55 @@ local function bhv_particle_flower_loop(o)
 end
 
 id_bhvCosmeticFlower = hook_behavior(nil, OBJ_LIST_UNIMPORTANT, true, bhv_particle_flower_init, bhv_particle_flower_loop)
+
+local marioPosHistory = {}
+for i = 0, MAX_PLAYERS - 1 do
+    marioPosHistory[i] = {}
+end
+
+---@param node GraphNode
+function geo_particle_rainbow_translate(node, matStackIndex)
+    local asNode = cast_graph_node(node)
+    local asSwitchNode = cast_graph_node(node.next) ---@type GraphNodeTranslation
+    local o = geo_get_current_object()
+    local h = marioPosHistory[network_local_index_from_global(o.globalPlayerIndex)]
+    local oldPos = h[math.clamp(asNode.parameter*5, 1, #h)]
+    asSwitchNode.translation.x = o.oPosX - oldPos.x
+    asSwitchNode.translation.y = oldPos.y - o.oPosY
+    asSwitchNode.translation.z = o.oPosZ - oldPos.z
+    djui_chat_message_create(tostring(asSwitchNode.translation.z))
+end
+
+---@param node GraphNode
+function geo_particle_rainbow_scale(node, matStackIndex)
+    --local asSwitchNode = cast_graph_node(node.next) ---@type GraphNodeScale
+    --local o = geo_get_current_object()
+
+end
+
+function geo_particle_rainbow_filler_switch()
+
+end
+
+---@param o Object
+local function bhv_particle_rainbow_init(o)
+    o.oFlags = OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE
+end
+
+---@param o Object
+local function bhv_particle_rainbow_loop(o)
+    local m = gMarioStates[network_local_index_from_global(o.globalPlayerIndex)]
+    if not m or is_player_active(m) == 0 then
+        obj_mark_for_deletion(o)
+        return
+    end
+
+    o.oPosX = m.pos.x
+    o.oPosY = m.pos.y + 100
+    o.oPosZ = m.pos.z
+end
+
+id_bhvCosmeticRainbowTrail = hook_behavior(nil, OBJ_LIST_UNIMPORTANT, true, bhv_particle_rainbow_init, bhv_particle_rainbow_loop)
 
 local function bhv_particle_cloud_init(o)
     obj_scale(o, 0)
@@ -245,7 +295,31 @@ cosmeticList = {
             djui_hud_set_color((rainbowColor.r*0.6 + 100) * (djuiColor.r/255), (rainbowColor.g*0.6 + 100) * (djuiColor.g/255), (rainbowColor.b*0.6 + 100) * (djuiColor.b/255), djuiColor.a)
             djui_hud_render_texture(TEX_COSMETIC_RAINBOW, x, y, scale, scale)
         end,
-        hooks = {}
+        hooks = {
+            [HOOK_MARIO_UPDATE] = function(m)
+                -- Spawn object 
+                local o = obj_get_first_with_behavior_id(id_bhvCosmeticRainbowTrail)
+                local objFound = false
+                while o do
+                    if network_local_index_from_global(o.globalPlayerIndex) == m.playerIndex then
+                        objFound = true
+                        break
+                    end
+                    o = obj_get_next_with_same_behavior_id(o)
+                end
+                if not objFound then
+                    o = spawn_non_sync_object(id_bhvCosmeticRainbowTrail, E_MODEL_RAINBOW_TRAIL, m.pos.x, m.pos.y, m.pos.z, function(o)
+                        o.globalPlayerIndex = network_global_index_from_local(m.playerIndex)
+                    end)
+                end
+
+                local h = marioPosHistory[m.playerIndex]
+                table.insert(h, 1, {x = m.pos.x, y = m.pos.y, z = m.pos.z})
+                if #h > 90 then
+                    table.remove(h, 90)
+                end
+            end,
+        }
     },
     {
         name = "Cotton Candy Clouds",
