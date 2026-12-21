@@ -91,37 +91,60 @@ end
 id_bhvCosmeticFlower = hook_behavior(nil, OBJ_LIST_UNIMPORTANT, true, bhv_particle_flower_init, bhv_particle_flower_loop)
 
 local marioPosHistory = {}
-for i = 0, MAX_PLAYERS - 1 do
-    marioPosHistory[i] = {}
+local function rainbow_reset_history()
+    for i = 0, MAX_PLAYERS - 1 do
+        marioPosHistory[i] = {
+            waveRot = 0
+        }
+    end
 end
+rainbow_reset_history()
 
----@param node GraphNode
-function geo_particle_rainbow_translate(node, matStackIndex)
-    local asNode = cast_graph_node(node)
-    local asSwitchNode = cast_graph_node(node.next) ---@type GraphNodeTranslation
+
+local segCount = 0
+local prevTrans = {x=0, y=0, z=0}
+local prevScale = 1
+function geo_particle_rainbow_traverse(node)
     local o = geo_get_current_object()
     local h = marioPosHistory[network_local_index_from_global(o.globalPlayerIndex)]
-    local oldPos = h[math.clamp(asNode.parameter*5, 1, #h)]
-    asSwitchNode.translation.x = o.oPosX - oldPos.x
-    asSwitchNode.translation.y = oldPos.y - o.oPosY
-    asSwitchNode.translation.z = o.oPosZ - oldPos.z
-    djui_chat_message_create(tostring(asSwitchNode.translation.z))
+    ---@type GraphNode
+    local child = node.children
+    local firstChild = child
+    if not child then return end
+    repeat
+        local nodeCast = cast_graph_node(child) ---@type GraphNodeTranslationRotation|GraphNodeScale
+        local oldPos = h[math.clamp(segCount*3, 1, #h)]
+        if child.type == GRAPH_NODE_TYPE_SCALE then
+            nodeCast.scale = 0.5/prevScale
+            prevScale = prevScale*nodeCast.scale
+        elseif child.type == GRAPH_NODE_TYPE_TRANSLATION_ROTATION then
+            nodeCast.translation.x = o.oPosX - oldPos.x - prevTrans.x*prevScale
+            nodeCast.translation.y = oldPos.y - o.oPosY - prevTrans.y*prevScale
+            nodeCast.translation.z = o.oPosZ - oldPos.z - prevTrans.z*prevScale
+            vec3s_add(prevTrans, nodeCast.translation)
+            segCount = segCount + 1
+        end
+
+        geo_particle_rainbow_traverse(child)
+        child = child.next
+    until child == firstChild
 end
 
----@param node GraphNode
-function geo_particle_rainbow_scale(node, matStackIndex)
-    --local asSwitchNode = cast_graph_node(node.next) ---@type GraphNodeScale
-    --local o = geo_get_current_object()
-
-end
-
-function geo_particle_rainbow_filler_switch()
-
+function geo_particle_rainbow(node)
+    geo_particle_rainbow_traverse(node.next)
+    segCount = 0
+    prevTrans.x = 0
+    prevTrans.y = 0
+    prevTrans.z = 0
+    prevScale = 1
 end
 
 ---@param o Object
 local function bhv_particle_rainbow_init(o)
     o.oFlags = OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE
+    o.oFaceAngleYaw = 0x8000
+    o.oFaceAnglePitch = 0
+    o.oFaceAngleRoll = 0
 end
 
 ---@param o Object
@@ -296,6 +319,7 @@ cosmeticList = {
             djui_hud_render_texture(TEX_COSMETIC_RAINBOW, x, y, scale, scale)
         end,
         hooks = {
+            ---@param m MarioState
             [HOOK_MARIO_UPDATE] = function(m)
                 -- Spawn object 
                 local o = obj_get_first_with_behavior_id(id_bhvCosmeticRainbowTrail)
@@ -314,11 +338,13 @@ cosmeticList = {
                 end
 
                 local h = marioPosHistory[m.playerIndex]
-                table.insert(h, 1, {x = m.pos.x, y = m.pos.y, z = m.pos.z})
+                h.waveRot = h.waveRot + m.forwardVel*0x30
+                table.insert(h, 1, {x = m.pos.x, y = m.pos.y + 100 + sins(h.waveRot)*25, z = m.pos.z})
                 if #h > 90 then
                     table.remove(h, 90)
                 end
             end,
+            [HOOK_ON_WARP] = rainbow_reset_history,
         }
     },
     {

@@ -1,59 +1,343 @@
 Lights1 rainbow_trail_Rainbow_lights = gdSPDefLights1(
-	0x7F, 0x7F, 0x7F,
+	0xFF, 0xFF, 0xFF,
 	0xFF, 0xFF, 0xFF, 0x28, 0x28, 0x28);
 
-Vtx rainbow_trail_dl_003_mesh_layer_0_vtx_0[32] = {
-	{{{3, 100, 3255}, 0, {-16, 1008}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 3255}, 0, {1008, 1008}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 3038}, 0, {1008, 948}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 3038}, 0, {-16, 948}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 2821}, 0, {1008, 888}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 2821}, 0, {-16, 888}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 2604}, 0, {1008, 827}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 2604}, 0, {-16, 827}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 2387}, 0, {1008, 767}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 2387}, 0, {-16, 767}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 2170}, 0, {1008, 707}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 2170}, 0, {-16, 707}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 1953}, 0, {1008, 647}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 1953}, 0, {-16, 647}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 1736}, 0, {1008, 586}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 1736}, 0, {-16, 586}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 1520}, 0, {1008, 526}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 1520}, 0, {-16, 526}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 1303}, 0, {1008, 466}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 1303}, 0, {-16, 466}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 1086}, 0, {1008, 406}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 1086}, 0, {-16, 406}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 869}, 0, {1008, 345}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 869}, 0, {-16, 345}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 652}, 0, {1008, 285}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 652}, 0, {-16, 285}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 435}, 0, {1008, 225}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 435}, 0, {-16, 225}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 218}, 0, {1008, 165}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 218}, 0, {-16, 165}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 1}, 0, {1008, 104}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 1}, 0, {-16, 104}, {0x7F, 0xFC, 0x00, 0xFF}}},
+Texture rainbow_trail_rr_rainbow_ci8[] = {
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 
+	0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 
+	0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10, 0x11, 0x12, 
+	0x13, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 
+	0x03, 0x15, 0x05, 0x16, 0x07, 0x08, 0x09, 0x0a, 
+	0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10, 0x11, 0x12, 
+	0x13, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 
+	0x03, 0x15, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 
+	0x0b, 0x0c, 0x0d, 0x0e, 0x17, 0x10, 0x11, 0x12, 
+	0x13, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 
+	0x03, 0x15, 0x18, 0x16, 0x07, 0x08, 0x09, 0x0a, 
+	0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10, 0x11, 0x12, 
+	0x13, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 
+	0x03, 0x15, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 
+	0x0b, 0x0c, 0x0d, 0x0e, 0x17, 0x10, 0x11, 0x12, 
+	0x13, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 
+	0x03, 0x15, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 
+	0x0b, 0x0c, 0x0d, 0x0e, 0x17, 0x10, 0x11, 0x12, 
+	0x13, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 
+	0x03, 0x15, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 
+	0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10, 0x11, 0x12, 
+	0x13, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 
+	0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 
+	0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10, 0x11, 0x12, 
+	0x13, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+	
 };
 
-Gfx rainbow_trail_dl_003_mesh_layer_0_tri_0[] = {
-	gsSPVertex(rainbow_trail_dl_003_mesh_layer_0_vtx_0 + 0, 32, 0),
+Texture rainbow_trail_rr_rainbow_pal_rgba16[] = {
+	0x00, 0x00, 0xf8, 0x01, 0xf9, 0x41, 0xfa, 0xc1, 
+	0xfc, 0x81, 0xfe, 0x01, 0xff, 0x41, 0xd7, 0xc1, 
+	0x97, 0x81, 0x5f, 0x81, 0x27, 0x41, 0x06, 0xc5, 
+	0x0d, 0x93, 0x1c, 0x61, 0x23, 0x2f, 0x31, 0xfb, 
+	0x51, 0xbf, 0x79, 0xbf, 0xa1, 0xbf, 0xc9, 0xbf, 
+	0xf1, 0xbf, 0xfc, 0x41, 0xff, 0x81, 0x31, 0xfd, 
+	0xfd, 0xc1, 
+};
+
+Vtx rainbow_trail_transrot_002_skinned_mesh_layer_5_vtx_0[1] = {
+	{{{0, 0, 0}, 0, {495, -80}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_002_skinned_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_002_skinned_mesh_layer_5_vtx_0 + 0, 1, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_002_mesh_layer_5_vtx_0[2] = {
+	{{{3, 100, 0}, 0, {145, -269}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -100, 0}, 0, {845, -269}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_002_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_002_mesh_layer_5_vtx_0 + 0, 2, 1),
+	gsSP1Triangle(1, 2, 0, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_003_skinned_mesh_layer_5_vtx_0[2] = {
+	{{{-3, -100, 0}, 0, {845, -269}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 100, 0}, 0, {145, -269}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_003_skinned_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_003_skinned_mesh_layer_5_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_003_mesh_layer_5_vtx_0[2] = {
+	{{{3, 100, 0}, 0, {145, -459}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -100, 0}, 0, {845, -459}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_003_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_003_mesh_layer_5_vtx_0 + 0, 2, 2),
 	gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
-	gsSP2Triangles(3, 2, 4, 0, 3, 4, 5, 0),
-	gsSP2Triangles(5, 4, 6, 0, 5, 6, 7, 0),
-	gsSP2Triangles(7, 6, 8, 0, 7, 8, 9, 0),
-	gsSP2Triangles(9, 8, 10, 0, 9, 10, 11, 0),
-	gsSP2Triangles(11, 10, 12, 0, 11, 12, 13, 0),
-	gsSP2Triangles(13, 12, 14, 0, 13, 14, 15, 0),
-	gsSP2Triangles(15, 14, 16, 0, 15, 16, 17, 0),
-	gsSP2Triangles(17, 16, 18, 0, 17, 18, 19, 0),
-	gsSP2Triangles(19, 18, 20, 0, 19, 20, 21, 0),
-	gsSP2Triangles(21, 20, 22, 0, 21, 22, 23, 0),
-	gsSP2Triangles(23, 22, 24, 0, 23, 24, 25, 0),
-	gsSP2Triangles(25, 24, 26, 0, 25, 26, 27, 0),
-	gsSP2Triangles(27, 26, 28, 0, 27, 28, 29, 0),
-	gsSP2Triangles(29, 28, 30, 0, 29, 30, 31, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_004_skinned_mesh_layer_5_vtx_0[2] = {
+	{{{-3, -100, 0}, 0, {845, -459}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 100, 0}, 0, {145, -459}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_004_skinned_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_004_skinned_mesh_layer_5_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_004_mesh_layer_5_vtx_0[2] = {
+	{{{3, 100, 0}, 0, {145, -649}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -100, 0}, 0, {845, -649}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_004_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_004_mesh_layer_5_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(2, 0, 1, 0, 2, 3, 0, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_005_skinned_mesh_layer_5_vtx_0[2] = {
+	{{{-3, -100, 0}, 0, {845, -649}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 100, 0}, 0, {145, -649}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_005_skinned_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_005_skinned_mesh_layer_5_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_005_mesh_layer_5_vtx_0[2] = {
+	{{{3, 100, 0}, 0, {145, -839}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -100, 0}, 0, {845, -839}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_005_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_005_mesh_layer_5_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(2, 0, 1, 0, 2, 3, 0, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_006_skinned_mesh_layer_5_vtx_0[2] = {
+	{{{-3, -100, 0}, 0, {845, -839}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 100, 0}, 0, {145, -839}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_006_skinned_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_006_skinned_mesh_layer_5_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_006_mesh_layer_5_vtx_0[2] = {
+	{{{3, 100, -1}, 0, {145, -1029}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -100, -1}, 0, {845, -1029}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_006_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_006_mesh_layer_5_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(2, 0, 1, 0, 2, 3, 0, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_007_skinned_mesh_layer_5_vtx_0[2] = {
+	{{{-3, -100, -1}, 0, {845, -1029}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 100, -1}, 0, {145, -1029}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_007_skinned_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_007_skinned_mesh_layer_5_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_007_mesh_layer_5_vtx_0[2] = {
+	{{{3, 100, 0}, 0, {145, -1219}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -100, 0}, 0, {845, -1219}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_007_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_007_mesh_layer_5_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(2, 0, 1, 0, 2, 3, 0, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_008_skinned_mesh_layer_5_vtx_0[2] = {
+	{{{-3, -100, 0}, 0, {845, -1219}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 100, 0}, 0, {145, -1219}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_008_skinned_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_008_skinned_mesh_layer_5_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_008_mesh_layer_5_vtx_0[2] = {
+	{{{3, 100, 0}, 0, {145, -1409}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -100, 0}, 0, {845, -1409}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_008_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_008_mesh_layer_5_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(2, 0, 1, 0, 2, 3, 0, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_009_skinned_mesh_layer_5_vtx_0[2] = {
+	{{{-3, -100, 0}, 0, {845, -1409}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 100, 0}, 0, {145, -1409}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_009_skinned_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_009_skinned_mesh_layer_5_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_009_mesh_layer_5_vtx_0[2] = {
+	{{{3, 100, 0}, 0, {145, -1599}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -100, 0}, 0, {845, -1599}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_009_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_009_mesh_layer_5_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(2, 0, 1, 0, 2, 3, 0, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_010_skinned_mesh_layer_5_vtx_0[2] = {
+	{{{-3, -100, 0}, 0, {845, -1599}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 100, 0}, 0, {145, -1599}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_010_skinned_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_010_skinned_mesh_layer_5_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_010_mesh_layer_5_vtx_0[2] = {
+	{{{3, 100, 0}, 0, {145, -1789}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -100, 0}, 0, {845, -1789}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_010_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_010_mesh_layer_5_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(2, 0, 1, 0, 2, 3, 0, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_011_skinned_mesh_layer_5_vtx_0[2] = {
+	{{{-3, -100, 0}, 0, {845, -1789}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 100, 0}, 0, {145, -1789}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_011_skinned_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_011_skinned_mesh_layer_5_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_011_mesh_layer_5_vtx_0[2] = {
+	{{{3, 100, 1}, 0, {145, -1979}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -100, 1}, 0, {845, -1979}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_011_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_011_mesh_layer_5_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(2, 0, 1, 0, 2, 3, 0, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_012_skinned_mesh_layer_5_vtx_0[2] = {
+	{{{-3, -100, 1}, 0, {845, -1979}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 100, 1}, 0, {145, -1979}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_012_skinned_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_012_skinned_mesh_layer_5_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_012_mesh_layer_5_vtx_0[2] = {
+	{{{3, 100, 0}, 0, {145, -2169}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -100, 0}, 0, {845, -2169}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_012_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_012_mesh_layer_5_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(2, 0, 1, 0, 2, 3, 0, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_013_skinned_mesh_layer_5_vtx_0[2] = {
+	{{{-3, -100, 0}, 0, {845, -2169}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 100, 0}, 0, {145, -2169}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_013_skinned_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_013_skinned_mesh_layer_5_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_013_mesh_layer_5_vtx_0[2] = {
+	{{{3, 100, 0}, 0, {145, -2359}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -100, 0}, 0, {845, -2359}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_013_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_013_mesh_layer_5_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(2, 0, 1, 0, 2, 3, 0, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_014_skinned_mesh_layer_5_vtx_0[2] = {
+	{{{-3, -100, 0}, 0, {845, -2359}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 100, 0}, 0, {145, -2359}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_014_skinned_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_014_skinned_mesh_layer_5_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_014_mesh_layer_5_vtx_0[2] = {
+	{{{3, 100, 0}, 0, {145, -2549}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -100, 0}, 0, {845, -2549}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_014_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_014_mesh_layer_5_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(2, 0, 1, 0, 2, 3, 0, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_015_skinned_mesh_layer_5_vtx_0[2] = {
+	{{{-3, -100, 0}, 0, {845, -2549}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 100, 0}, 0, {145, -2549}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_015_skinned_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_015_skinned_mesh_layer_5_vtx_0 + 0, 2, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx rainbow_trail_transrot_015_mesh_layer_5_vtx_0[2] = {
+	{{{3, 100, 0}, 0, {145, -2739}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -100, 0}, 0, {845, -2739}, {0x7F, 0xFC, 0x00, 0xFF}}},
+};
+
+Gfx rainbow_trail_transrot_015_mesh_layer_5_tri_0[] = {
+	gsSPVertex(rainbow_trail_transrot_015_mesh_layer_5_vtx_0 + 0, 2, 2),
+	gsSP2Triangles(2, 3, 0, 0, 2, 0, 1, 0),
 	gsSPEndDisplayList(),
 };
 
@@ -62,9 +346,19 @@ Gfx mat_rainbow_trail_Rainbow[] = {
 	gsSPClearGeometryMode(G_CULL_BACK),
 	gsSPSetLights1(rainbow_trail_Rainbow_lights),
 	gsDPPipeSync(),
-	gsDPSetCombineLERP(0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT, 0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT),
+	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, TEXEL0, 0, PRIMITIVE, 0, TEXEL0, 0, SHADE, 0, TEXEL0, 0, PRIMITIVE, 0),
 	gsDPSetAlphaDither(G_AD_NOISE),
+	gsDPSetTextureLUT(G_TT_RGBA16),
 	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetPrimColor(0, 0, 255, 255, 255, 191),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, rainbow_trail_rr_rainbow_pal_rgba16),
+	gsDPSetTile(0, 0, 0, 256, 5, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadTLUTCmd(5, 24),
+	gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 1, rainbow_trail_rr_rainbow_ci8),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 127, 512),
+	gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b, 4, 0, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 3, 0, G_TX_WRAP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(0, 0, 0, 124, 28),
 	gsSPEndDisplayList(),
 };
 
@@ -72,12 +366,202 @@ Gfx mat_revert_rainbow_trail_Rainbow[] = {
 	gsSPSetGeometryMode(G_CULL_BACK),
 	gsDPPipeSync(),
 	gsDPSetAlphaDither(G_AD_DISABLE),
+	gsDPSetTextureLUT(G_TT_NONE),
 	gsSPEndDisplayList(),
 };
 
-Gfx rainbow_trail_dl_003_mesh_layer_0_with_revert[] = {
+Gfx rainbow_trail_transrot_002_skinned_mesh_layer_5[] = {
 	gsSPDisplayList(mat_rainbow_trail_Rainbow),
-	gsSPDisplayList(rainbow_trail_dl_003_mesh_layer_0_tri_0),
+	gsSPDisplayList(rainbow_trail_transrot_002_skinned_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_002_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_002_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_003_skinned_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_003_skinned_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_003_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_003_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_004_skinned_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_004_skinned_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_004_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_004_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_005_skinned_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_005_skinned_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_005_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_005_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_006_skinned_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_006_skinned_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_006_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_006_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_007_skinned_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_007_skinned_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_007_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_007_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_008_skinned_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_008_skinned_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_008_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_008_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_009_skinned_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_009_skinned_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_009_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_009_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_010_skinned_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_010_skinned_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_010_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_010_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_011_skinned_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_011_skinned_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_011_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_011_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_012_skinned_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_012_skinned_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_012_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_012_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_013_skinned_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_013_skinned_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_013_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_013_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_014_skinned_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_014_skinned_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_014_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_014_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_015_skinned_mesh_layer_5[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_015_skinned_mesh_layer_5_tri_0),
+	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
+	gsSPEndDisplayList(),
+};
+
+Gfx rainbow_trail_transrot_015_mesh_layer_5_with_revert[] = {
+	gsSPDisplayList(mat_rainbow_trail_Rainbow),
+	gsSPDisplayList(rainbow_trail_transrot_015_mesh_layer_5_tri_0),
 	gsSPDisplayList(mat_revert_rainbow_trail_Rainbow),
 	gsDPPipeSync(),
 	gsSPSetGeometryMode(G_LIGHTING),
