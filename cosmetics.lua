@@ -339,7 +339,7 @@ cosmeticList = {
 
                 local h = marioPosHistory[m.playerIndex]
                 h.waveRot = h.waveRot + m.forwardVel*0x30
-                table.insert(h, 1, {x = m.pos.x, y = m.pos.y + 100 + sins(h.waveRot)*25, z = m.pos.z})
+                table.insert(h, 1, {x = m.pos.x, y = m.pos.y + 70 + sins(h.waveRot)*25, z = m.pos.z})
                 if #h > 90 then
                     table.remove(h, 90)
                 end
