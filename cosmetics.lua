@@ -74,7 +74,7 @@ local function bhv_particle_flower_loop(o)
             return
         end
         local timerMax = 30
-        if obj_to_obj_dist(m.marioObj, o) < 300 and gPlayerSyncTable[m.playerIndex].cosmeticActive == COSMETIC_GARDEN_GROWER then
+        if obj_to_obj_dist(m.marioObj, o) < 300 and is_player_wearing_cosmetic(m, "Flowers") then
             timerMax = 90
         end
         if o.oTimer > timerMax then
@@ -150,7 +150,7 @@ end
 ---@param o Object
 local function bhv_particle_rainbow_loop(o)
     local m = gMarioStates[network_local_index_from_global(o.globalPlayerIndex)]
-    if not m or is_player_active(m) == 0 then
+    if not m or is_player_active(m) == 0 or not is_player_wearing_cosmetic(m, "GayTrail") then
         obj_mark_for_deletion(o)
         return
     end
@@ -389,6 +389,12 @@ cosmeticList = {
         }
     },
 }
+
+function is_player_wearing_cosmetic(m, key)
+    local cosmetic = gPlayerSyncTable[m.playerIndex].cosmeticActive
+    if cosmetic == 0 then return false end
+    return cosmeticList[cosmetic].key == key
+end
 
 -- Adds a cosmetic to the shop, running the associated hooks and restricting use of other cosmetics while active
 function add_cosmetic(cosmetic)
