@@ -95,64 +95,28 @@ for i = 0, MAX_PLAYERS - 1 do
     marioPosHistory[i] = {}
 end
 
-
-local function compute_vertices(obj, gfx)
-    local m = gMarioStates[network_local_index_from_global(obj.globalPlayerIndex)]
-    if not m then return end
-    --local vertices = SHAPES[obj.oAction].get_vertices()
-    --local num_vertices = #vertices
-
-    -- Create a new or retrieve an existing vertex buffer for the shape
-    -- Use the object pointer to form a unique identifier
-    local vtx_name = "rainbow_trail_vertices_"..tostring(obj._pointer)
-    local vtx = vtx_get_from_name(vtx_name)
-    if vtx == nil then
-        vtx = vtx_create(vtx_name, 36)
-    else
-        vtx_resize(vtx, 36)
-    end
-
-    -- Fill the vertex buffer
-    local h = marioPosHistory[m.playerIndex]
-    for i = 1, 36 do
-        local pos = h[math.clamp(math.floor(i*0.5 - 0.5), 1, #h)]
-        vtx.x = pos.x
-        vtx.y = pos.y + (i%2 == 0 and 100 or -100)
-        vtx.z = pos.z
-        --vtx.tu = vertex.tu
-        --vtx.tv = vertex.tv
-        vtx.r = 0xFF
-        vtx.g = 0xFF
-        vtx.b = 0xFF
-        vtx.a = 0xFF
-        vtx = vtx_get_next_vertex(vtx)
-    end
-
-    -- Update the vertex command
-    gfx_set_command(gfx, "gsSPVertex(%v, %i, 0)", vtx, 36)
+---@param node GraphNode
+function geo_particle_rainbow_translate(node, matStackIndex)
+    --local asNode = cast_graph_node(node)
+    --local asSwitchNode = cast_graph_node(node.next) ---@type GraphNodeTranslation
+    --local o = geo_get_current_object()
+    --local h = marioPosHistory[network_local_index_from_global(o.globalPlayerIndex)]
+    --local oldPos = h[math.clamp(asNode.parameter*5, 1, #h)]
+    --asSwitchNode.translation.x = 0--o.oPosX - oldPos.x
+    --asSwitchNode.translation.y = asNode.parameter*100--oldPos.y - o.oPosY
+    --asSwitchNode.translation.z = 100--o.oPosZ - oldPos.z
+    --djui_chat_message_create(tostring(asSwitchNode.translation.z))
 end
 
-function bhv_particle_rainbow_parse(node, matStackIndex)
-    local obj = geo_get_current_object()
+---@param node GraphNode
+function geo_particle_rainbow_scale(node, matStackIndex)
+    --local asSwitchNode = cast_graph_node(node.next) ---@type GraphNodeScale
+    --local o = geo_get_current_object()
 
-    -- Create a new display list that will be attached to the display list node
-    -- To get a different display list for each object, we can use the object pointer to form a unique identifier
-    local gfx_name = "rainbow_trail_dl_"..tostring(obj._pointer)
-    local gfx = gfx_get_from_name(gfx_name)
-    if gfx == nil then
-        -- Get and copy the template to the newly created display list
-        local gfx_template = gfx_get_from_name("rainbow_trail_rainbow_trail_dl_mesh_layer_1_with_revert")
-        local gfx_template_length = gfx_get_length(gfx_template)
-        gfx = gfx_create(gfx_name, gfx_template_length)
-        gfx_copy(gfx, gfx_template, gfx_template_length)
-    end
+end
 
-    -- Compute vertices
-    local cmd_vertices = gfx_get_command(gfx, 10)
-    compute_vertices(obj, cmd_vertices)
-
-    -- Update the graph node display list
-    cast_graph_node(node.next).displayList = gfx
+-- used for filler in blend flie
+function geo_particle_rainbow_filler_switch()
 end
 
 ---@param o Object
