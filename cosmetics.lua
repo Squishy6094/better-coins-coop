@@ -97,15 +97,15 @@ end
 
 ---@param node GraphNode
 function geo_particle_rainbow_translate(node, matStackIndex)
-    --local asNode = cast_graph_node(node)
-    --local asSwitchNode = cast_graph_node(node.next) ---@type GraphNodeTranslation
-    --local o = geo_get_current_object()
-    --local h = marioPosHistory[network_local_index_from_global(o.globalPlayerIndex)]
-    --local oldPos = h[math.clamp(asNode.parameter*5, 1, #h)]
-    --asSwitchNode.translation.x = 0--o.oPosX - oldPos.x
-    --asSwitchNode.translation.y = asNode.parameter*100--oldPos.y - o.oPosY
-    --asSwitchNode.translation.z = 100--o.oPosZ - oldPos.z
-    --djui_chat_message_create(tostring(asSwitchNode.translation.z))
+    local asNode = cast_graph_node(node)
+    local asSwitchNode = cast_graph_node(node.next) ---@type GraphNodeTranslation
+    local o = geo_get_current_object()
+    local h = marioPosHistory[network_local_index_from_global(o.globalPlayerIndex)]
+    local oldPos = h[math.clamp(asNode.parameter*5, 1, #h)]
+    asSwitchNode.translation.x = o.oPosX - oldPos.x
+    asSwitchNode.translation.y = oldPos.y - o.oPosY
+    asSwitchNode.translation.z = o.oPosZ - oldPos.z
+    djui_chat_message_create(tostring(asSwitchNode.translation.z))
 end
 
 ---@param node GraphNode
@@ -115,8 +115,8 @@ function geo_particle_rainbow_scale(node, matStackIndex)
 
 end
 
--- used for filler in blend flie
 function geo_particle_rainbow_filler_switch()
+
 end
 
 ---@param o Object
