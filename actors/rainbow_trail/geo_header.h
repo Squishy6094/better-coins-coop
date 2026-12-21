@@ -1,7 +1,5 @@
 extern const GeoLayout rainbow_trail_geo[];
 extern Lights1 rainbow_trail_Rainbow_lights;
-extern u8 rainbow_trail_rr_rainbow_ci8[];
-extern u8 rainbow_trail_rr_rainbow_pal_rgba16[];
 extern Vtx rainbow_trail_transrot_002_skinned_mesh_layer_5_vtx_0[1];
 extern Gfx rainbow_trail_transrot_002_skinned_mesh_layer_5_tri_0[];
 extern Vtx rainbow_trail_transrot_002_mesh_layer_5_vtx_0[2];
