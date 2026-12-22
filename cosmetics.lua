@@ -102,8 +102,7 @@ rainbow_reset_history()
 
 
 local segCount = 0
-local prevTrans = {x=0, y=0, z=0}
-local prevScale = 1
+local prevTrans = {x = 0, y = 0, z = 0}
 function geo_particle_rainbow_traverse(node)
     local o = geo_get_current_object()
     local h = marioPosHistory[network_local_index_from_global(o.globalPlayerIndex)]
@@ -114,14 +113,11 @@ function geo_particle_rainbow_traverse(node)
     repeat
         local nodeCast = cast_graph_node(child) ---@type GraphNodeTranslationRotation|GraphNodeScale
         local oldPos = h[math.clamp(segCount*3, 1, #h)]
-        if child.type == GRAPH_NODE_TYPE_SCALE then
-            nodeCast.scale = 0.5/prevScale
-            prevScale = prevScale*nodeCast.scale
-        elseif child.type == GRAPH_NODE_TYPE_TRANSLATION_ROTATION then
-            nodeCast.translation.x = o.oPosX - oldPos.x - prevTrans.x*prevScale
-            nodeCast.translation.y = oldPos.y - o.oPosY - prevTrans.y*prevScale
-            nodeCast.translation.z = o.oPosZ - oldPos.z - prevTrans.z*prevScale
-            vec3s_add(prevTrans, nodeCast.translation)
+        if child.type == GRAPH_NODE_TYPE_TRANSLATION_ROTATION then
+            nodeCast.translation.x = (oldPos.x - prevTrans.x)/o.header.gfx.scale.x
+            nodeCast.translation.y = (oldPos.y - prevTrans.y)/o.header.gfx.scale.y
+            nodeCast.translation.z = (oldPos.z - prevTrans.z)/o.header.gfx.scale.z
+            vec3s_copy(prevTrans, oldPos)
             segCount = segCount + 1
         end
 
@@ -136,15 +132,15 @@ function geo_particle_rainbow(node)
     prevTrans.x = 0
     prevTrans.y = 0
     prevTrans.z = 0
-    prevScale = 1
 end
 
 ---@param o Object
 local function bhv_particle_rainbow_init(o)
     o.oFlags = OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE
-    o.oFaceAngleYaw = 0x8000
+    o.oFaceAngleYaw = 0
     o.oFaceAnglePitch = 0
     o.oFaceAngleRoll = 0
+    o.header.gfx.skipInViewCheck = true
 end
 
 ---@param o Object
@@ -155,9 +151,13 @@ local function bhv_particle_rainbow_loop(o)
         return
     end
 
-    o.oPosX = m.pos.x
-    o.oPosY = m.pos.y + 100
-    o.oPosZ = m.pos.z
+    o.oPosX = 0
+    o.oPosY = 0
+    o.oPosZ = 0
+
+    o.header.gfx.scale.x = m.marioObj.header.gfx.scale.x
+    o.header.gfx.scale.y = m.marioObj.header.gfx.scale.y
+    o.header.gfx.scale.z = m.marioObj.header.gfx.scale.z
 end
 
 id_bhvCosmeticRainbowTrail = hook_behavior(nil, OBJ_LIST_UNIMPORTANT, true, bhv_particle_rainbow_init, bhv_particle_rainbow_loop)
@@ -339,7 +339,7 @@ cosmeticList = {
 
                 local h = marioPosHistory[m.playerIndex]
                 h.waveRot = h.waveRot + m.forwardVel*0x30
-                table.insert(h, 1, {x = m.pos.x, y = m.pos.y + 70 + sins(h.waveRot)*25, z = m.pos.z})
+                table.insert(h, 1, {x = m.pos.x, y = m.pos.y + 60 + sins(h.waveRot)*10, z = m.pos.z})
                 if #h > 90 then
                     table.remove(h, 90)
                 end

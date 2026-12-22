@@ -3,7 +3,7 @@ Lights1 rainbow_trail_Rainbow_lights = gdSPDefLights1(
 	0xFF, 0xFF, 0xFF, 0x28, 0x28, 0x28);
 
 Vtx rainbow_trail_transrot_002_skinned_mesh_layer_5_vtx_0[1] = {
-	{{{0, 0, 0}, 0, {495, -80}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{0, 0, 0}, 0, {495, -80}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_002_skinned_mesh_layer_5_tri_0[] = {
@@ -12,8 +12,8 @@ Gfx rainbow_trail_transrot_002_skinned_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_002_mesh_layer_5_vtx_0[2] = {
-	{{{3, 100, 0}, 0, {145, -269}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 0}, 0, {845, -269}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -269}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -269}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_002_mesh_layer_5_tri_0[] = {
@@ -23,8 +23,8 @@ Gfx rainbow_trail_transrot_002_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_003_skinned_mesh_layer_5_vtx_0[2] = {
-	{{{-3, -100, 0}, 0, {845, -269}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 0}, 0, {145, -269}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -269}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -269}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_003_skinned_mesh_layer_5_tri_0[] = {
@@ -33,8 +33,8 @@ Gfx rainbow_trail_transrot_003_skinned_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_003_mesh_layer_5_vtx_0[2] = {
-	{{{3, 100, 0}, 0, {145, -459}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 0}, 0, {845, -459}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -459}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -459}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_003_mesh_layer_5_tri_0[] = {
@@ -44,8 +44,8 @@ Gfx rainbow_trail_transrot_003_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_004_skinned_mesh_layer_5_vtx_0[2] = {
-	{{{-3, -100, 0}, 0, {845, -459}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 0}, 0, {145, -459}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -459}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -459}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_004_skinned_mesh_layer_5_tri_0[] = {
@@ -54,8 +54,8 @@ Gfx rainbow_trail_transrot_004_skinned_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_004_mesh_layer_5_vtx_0[2] = {
-	{{{3, 100, 0}, 0, {145, -649}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 0}, 0, {845, -649}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -649}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -649}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_004_mesh_layer_5_tri_0[] = {
@@ -65,8 +65,8 @@ Gfx rainbow_trail_transrot_004_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_005_skinned_mesh_layer_5_vtx_0[2] = {
-	{{{-3, -100, 0}, 0, {845, -649}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 0}, 0, {145, -649}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -649}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -649}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_005_skinned_mesh_layer_5_tri_0[] = {
@@ -75,8 +75,8 @@ Gfx rainbow_trail_transrot_005_skinned_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_005_mesh_layer_5_vtx_0[2] = {
-	{{{3, 100, 0}, 0, {145, -839}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 0}, 0, {845, -839}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -839}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -839}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_005_mesh_layer_5_tri_0[] = {
@@ -86,8 +86,8 @@ Gfx rainbow_trail_transrot_005_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_006_skinned_mesh_layer_5_vtx_0[2] = {
-	{{{-3, -100, 0}, 0, {845, -839}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 0}, 0, {145, -839}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -839}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -839}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_006_skinned_mesh_layer_5_tri_0[] = {
@@ -96,8 +96,8 @@ Gfx rainbow_trail_transrot_006_skinned_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_006_mesh_layer_5_vtx_0[2] = {
-	{{{3, 100, -1}, 0, {145, -1029}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, -1}, 0, {845, -1029}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 50, -1}, 0, {145, -1029}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{-3, -50, -1}, 0, {845, -1029}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_006_mesh_layer_5_tri_0[] = {
@@ -107,8 +107,8 @@ Gfx rainbow_trail_transrot_006_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_007_skinned_mesh_layer_5_vtx_0[2] = {
-	{{{-3, -100, -1}, 0, {845, -1029}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, -1}, 0, {145, -1029}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -50, -1}, 0, {845, -1029}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{3, 50, -1}, 0, {145, -1029}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_007_skinned_mesh_layer_5_tri_0[] = {
@@ -117,8 +117,8 @@ Gfx rainbow_trail_transrot_007_skinned_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_007_mesh_layer_5_vtx_0[2] = {
-	{{{3, 100, 0}, 0, {145, -1219}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 0}, 0, {845, -1219}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -1219}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -1219}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_007_mesh_layer_5_tri_0[] = {
@@ -128,8 +128,8 @@ Gfx rainbow_trail_transrot_007_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_008_skinned_mesh_layer_5_vtx_0[2] = {
-	{{{-3, -100, 0}, 0, {845, -1219}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 0}, 0, {145, -1219}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -1219}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -1219}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_008_skinned_mesh_layer_5_tri_0[] = {
@@ -138,8 +138,8 @@ Gfx rainbow_trail_transrot_008_skinned_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_008_mesh_layer_5_vtx_0[2] = {
-	{{{3, 100, 0}, 0, {145, -1409}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 0}, 0, {845, -1409}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -1409}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -1409}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_008_mesh_layer_5_tri_0[] = {
@@ -149,8 +149,8 @@ Gfx rainbow_trail_transrot_008_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_009_skinned_mesh_layer_5_vtx_0[2] = {
-	{{{-3, -100, 0}, 0, {845, -1409}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 0}, 0, {145, -1409}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -1409}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -1409}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_009_skinned_mesh_layer_5_tri_0[] = {
@@ -159,8 +159,8 @@ Gfx rainbow_trail_transrot_009_skinned_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_009_mesh_layer_5_vtx_0[2] = {
-	{{{3, 100, 0}, 0, {145, -1599}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 0}, 0, {845, -1599}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -1599}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -1599}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_009_mesh_layer_5_tri_0[] = {
@@ -170,8 +170,8 @@ Gfx rainbow_trail_transrot_009_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_010_skinned_mesh_layer_5_vtx_0[2] = {
-	{{{-3, -100, 0}, 0, {845, -1599}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 0}, 0, {145, -1599}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -1599}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -1599}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_010_skinned_mesh_layer_5_tri_0[] = {
@@ -180,8 +180,8 @@ Gfx rainbow_trail_transrot_010_skinned_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_010_mesh_layer_5_vtx_0[2] = {
-	{{{3, 100, 0}, 0, {145, -1789}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 0}, 0, {845, -1789}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -1789}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -1789}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_010_mesh_layer_5_tri_0[] = {
@@ -191,8 +191,8 @@ Gfx rainbow_trail_transrot_010_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_011_skinned_mesh_layer_5_vtx_0[2] = {
-	{{{-3, -100, 0}, 0, {845, -1789}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 0}, 0, {145, -1789}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -1789}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -1789}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_011_skinned_mesh_layer_5_tri_0[] = {
@@ -201,8 +201,8 @@ Gfx rainbow_trail_transrot_011_skinned_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_011_mesh_layer_5_vtx_0[2] = {
-	{{{3, 100, 1}, 0, {145, -1979}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 1}, 0, {845, -1979}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 50, 1}, 0, {145, -1979}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{-3, -50, 1}, 0, {845, -1979}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_011_mesh_layer_5_tri_0[] = {
@@ -212,8 +212,8 @@ Gfx rainbow_trail_transrot_011_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_012_skinned_mesh_layer_5_vtx_0[2] = {
-	{{{-3, -100, 1}, 0, {845, -1979}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 1}, 0, {145, -1979}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -50, 1}, 0, {845, -1979}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{3, 50, 1}, 0, {145, -1979}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_012_skinned_mesh_layer_5_tri_0[] = {
@@ -222,8 +222,8 @@ Gfx rainbow_trail_transrot_012_skinned_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_012_mesh_layer_5_vtx_0[2] = {
-	{{{3, 100, 0}, 0, {145, -2169}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 0}, 0, {845, -2169}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -2169}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -2169}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_012_mesh_layer_5_tri_0[] = {
@@ -233,8 +233,8 @@ Gfx rainbow_trail_transrot_012_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_013_skinned_mesh_layer_5_vtx_0[2] = {
-	{{{-3, -100, 0}, 0, {845, -2169}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 0}, 0, {145, -2169}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -2169}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -2169}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_013_skinned_mesh_layer_5_tri_0[] = {
@@ -243,8 +243,8 @@ Gfx rainbow_trail_transrot_013_skinned_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_013_mesh_layer_5_vtx_0[2] = {
-	{{{3, 100, 0}, 0, {145, -2359}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 0}, 0, {845, -2359}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -2359}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -2359}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_013_mesh_layer_5_tri_0[] = {
@@ -254,8 +254,8 @@ Gfx rainbow_trail_transrot_013_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_014_skinned_mesh_layer_5_vtx_0[2] = {
-	{{{-3, -100, 0}, 0, {845, -2359}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 0}, 0, {145, -2359}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -2359}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -2359}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_014_skinned_mesh_layer_5_tri_0[] = {
@@ -264,8 +264,8 @@ Gfx rainbow_trail_transrot_014_skinned_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_014_mesh_layer_5_vtx_0[2] = {
-	{{{3, 100, 0}, 0, {145, -2549}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 0}, 0, {845, -2549}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -2549}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -2549}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_014_mesh_layer_5_tri_0[] = {
@@ -275,8 +275,8 @@ Gfx rainbow_trail_transrot_014_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_015_skinned_mesh_layer_5_vtx_0[2] = {
-	{{{-3, -100, 0}, 0, {845, -2549}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{3, 100, 0}, 0, {145, -2549}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -2549}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -2549}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_015_skinned_mesh_layer_5_tri_0[] = {
@@ -285,8 +285,8 @@ Gfx rainbow_trail_transrot_015_skinned_mesh_layer_5_tri_0[] = {
 };
 
 Vtx rainbow_trail_transrot_015_mesh_layer_5_vtx_0[2] = {
-	{{{3, 100, 0}, 0, {145, -2739}, {0x7F, 0xFC, 0x00, 0xFF}}},
-	{{{-3, -100, 0}, 0, {845, -2739}, {0x7F, 0xFC, 0x00, 0xFF}}},
+	{{{3, 50, 0}, 0, {145, -2739}, {0x7F, 0xF9, 0x00, 0xFF}}},
+	{{{-3, -50, 0}, 0, {845, -2739}, {0x7F, 0xF9, 0x00, 0xFF}}},
 };
 
 Gfx rainbow_trail_transrot_015_mesh_layer_5_tri_0[] = {
