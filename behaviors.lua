@@ -967,7 +967,7 @@ hook_coins_behavior(id_bhvKickableBoard, false, bhv_kickable_board_coins_init, b
 
 -- Boo Coins --
 _G.HIDDEN_BLUE_COIN_ACT_CAUGHT = 3
-local E_MODEL_BOO_COIN = smlua_model_util_get_id("boo_coin_geo")
+E_MODEL_BOO_COIN = smlua_model_util_get_id("boo_coin_geo")
 
 function bhv_boo_coin_switch(node, matStackIndex)
     local asSwitchNode = cast_graph_node(node)

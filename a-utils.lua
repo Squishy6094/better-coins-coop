@@ -134,6 +134,25 @@ function nearest_object_with_behavior_id_to_pos(x, y, z, bhvId)
     return nearest, nearestDist
 end
 
+function nearest_object_to_pos_with_condition(x, y, z, condition)
+    if not x or not y or not z then return end
+    local nearest = nil;
+    local nearestDist = 0;
+    for i = 0, NUM_OBJ_LISTS - 1 do
+        local o = obj_get_first(i)
+        while o do
+            local dist = math.sqrt((o.oPosX - x)^2 + (o.oPosY - y)^2 + (o.oPosZ - z)^2);
+            if (nearest == nil or dist < nearestDist) and (not condition or condition(o)) then
+                nearest = o;
+                nearestDist = dist;
+            end
+            o = obj_get_next(o)
+        end
+    end
+
+    return nearest, nearestDist
+end
+
 function timestamp(frames)
     if type(frames) ~= "number" then return "x:xx:x" end
     local seconds = math.round(frames) / 30

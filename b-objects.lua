@@ -110,11 +110,7 @@ local function bhv_coin_carry_loop(o)
         end
     end
 
-    if o.oPosY < (m.waterLevel or -0x8000) then
-        o.oForwardVel = math.min(o.oForwardVel + 0.5, carrierMax*0.5)
-    else
-        o.oForwardVel = math.min(o.oForwardVel + 1, carrierMax)
-    end
+    o.oForwardVel = math.min(o.oForwardVel + 1, carrierMax)
 
     -- Update Parent Obj
     o.usingObj.oPosX = o.oPosX
@@ -1258,3 +1254,116 @@ local function bhv_retro_secret_loop(o)
 end
 
 id_bhvRetroSecret = hook_behavior(id_bhvRetroSecret, OBJ_LIST_DEFAULT, true, bhv_retro_secret_init, bhv_retro_secret_loop, "bhvRetroSecret")
+
+---@param o Object
+local function bhv_coin_projectile_init(o)
+    o.oOpacity = 255
+    o.oFlags = OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE
+    obj_set_billboard(o)
+
+    local objPos = {x = o.oPosX, y = o.oPosY, z = o.oPosZ}
+    local randomModel = math.random()
+    if randomModel > 0.9 then
+        obj_set_model_extended(o, E_MODEL_BOO_COIN)
+        o.oBooCoinFace = mul_random(0, 4)
+        play_sound_with_freq_scale(SOUND_GENERAL_COIN_SPURT_EU, objPos, 0.9)
+        play_sound_with_freq_scale(SOUND_OBJ_BOO_LAUGH_LONG, objPos, 1.2)
+    elseif randomModel > 0.7 then
+        obj_set_model_extended(o, E_MODEL_BLUE_COIN)
+        play_sound_with_freq_scale(SOUND_GENERAL_COIN_SPURT_EU, objPos, 0.9)
+    elseif randomModel > 0.4 then
+        obj_set_model_extended(o, E_MODEL_RED_COIN)
+        play_sound_with_freq_scale(SOUND_GENERAL_COIN_SPURT_EU, objPos, 1.1)
+    else
+        obj_set_model_extended(o, E_MODEL_YELLOW_COIN)
+        play_sound_with_freq_scale(SOUND_GENERAL_COIN_SPURT_EU, objPos, 1.2)
+    end
+
+    local m = gMarioStates[network_local_index_from_global(o.globalPlayerIndex)]
+    o.oVelY = math.random() * 20 + 50
+    o.oForwardVel = math.random() * 10
+    o.oMoveAngleYaw = m.faceAngle.y + (math.random()*2 - 1)*0x1000
+
+    local objHitbox = get_temp_object_hitbox()
+    objHitbox.radius = 100
+    objHitbox.height = 64
+end
+
+local coinTargetTypes = {
+    [INTERACT_BOUNCE_TOP] = true,
+    [INTERACT_BOUNCE_TOP2] = true,
+    [INTERACT_BREAKABLE] = true,
+    [INTERACT_KOOPA] = true,
+    [INTERACT_MR_BLIZZARD] = true,
+}
+
+---@param o Object
+local function bhv_coin_projectile_loop(o)
+    local m = gMarioStates[network_local_index_from_global(o.globalPlayerIndex)]
+
+    if o.oAction == 0 then
+        o.oVelX = sins(o.oMoveAngleYaw)*o.oForwardVel
+        o.oVelZ = coss(o.oMoveAngleYaw)*o.oForwardVel
+        o.oVelY = o.oVelY - 4
+
+        o.oPosX = o.oPosX + o.oVelX
+        o.oPosY = o.oPosY + o.oVelY
+        o.oPosZ = o.oPosZ + o.oVelZ
+
+        if o.oVelY < -10 then
+            o.oAction = o.oAction + 1
+        end
+    elseif o.oAction == 1 then
+        ---@param oTarget Object
+        o.usingObj = nearest_object_to_pos_with_condition(o.oPosX, o.oPosY, o.oPosZ, function(oTarget)
+            --djui_chat_message_create("check")
+            for int, _ in pairs(coinTargetTypes) do
+                -- Check interact type
+                if (oTarget.oInteractType & int) ~= 0 and obj_is_hidden(oTarget) == 0 and oTarget.oIntangibleTimer == 0 then
+                    local isWall = collision_find_surface_on_ray(o.oPosX, o.oPosY + o.hitboxHeight*0.5, o.oPosZ, oTarget.oPosX - o.oPosX, (oTarget.oPosY + oTarget.hitboxHeight*0.5) - (o.oPosY + o.hitboxHeight*0.5), oTarget.oPosZ - o.oPosZ, 3).surface ~= nil
+                    -- check wall
+                    if (not isWall and not obj_is_in_container(o)) or (m.flags & MARIO_VANISH_CAP ~= 0) then
+                        return true
+                    end
+                end
+            end
+            return false
+        end)
+        if not o.usingObj then
+            o.usingObj = m.marioObj
+        end
+        o.oAction = o.oAction + 1
+    elseif o.oAction == 2 then
+        local velLerp = math.clamp(o.oForwardVel/carrierMax, 0, 1)
+        local targetPos = {
+            x = o.usingObj.oPosX + o.usingObj.oVelX*2,
+            y = o.usingObj.oPosY + o.usingObj.hitboxHeight*0.5,
+            z = o.usingObj.oPosZ + o.usingObj.oVelZ*2,
+        }
+        if o.usingObj.oPosY > find_floor(o.usingObj.oPosX, o.usingObj.oPosY + 10, o.usingObj.oPosZ) + 10 then
+            targetPos.y = targetPos.y + o.usingObj.oVelY*2
+        end
+
+        o.oPosX = math.lerp(o.oPosX, targetPos.x, velLerp)
+        o.oPosY = math.lerp(o.oPosY, targetPos.y, velLerp)
+        o.oPosZ = math.lerp(o.oPosZ, targetPos.z, velLerp)
+
+        if obj_check_hitbox_overlap(o, o.usingObj) then
+            if o.usingObj ~= m.marioObj then
+                o.usingObj.oInteractStatus = o.usingObj.oInteractStatus | INT_STATUS_WAS_ATTACKED | INT_STATUS_INTERACTED | INT_STATUS_TOUCHED_BOB_OMB | ATTACK_PUNCH
+            end
+            obj_mark_for_deletion(o)
+        end
+
+        o.oForwardVel = math.min(o.oForwardVel + 1, carrierMax)
+    end
+
+    if obj_has_model_extended(o, E_MODEL_BOO_COIN) ~= 0 then
+        o.oBooCoinAnimState = o.oBooCoinAnimState + 1
+    else
+        o.oAnimState = o.oAnimState + 1
+    end
+end
+
+
+id_bhvCoinProjectile = hook_behavior(id_bhvCoinProjectile, OBJ_LIST_DEFAULT, true, bhv_coin_projectile_init, bhv_coin_projectile_loop, "bhvCoinProjectile")
