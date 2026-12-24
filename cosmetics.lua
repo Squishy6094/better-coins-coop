@@ -216,7 +216,8 @@ id_bhvCosmeticTransCloud = hook_behavior(nil, OBJ_LIST_UNIMPORTANT, true, bhv_pa
 function geo_cowboy_hat_height(node)
     local o = geo_get_current_object()
     local nodeCast = cast_graph_node(node.next.next) ---@type GraphNodeTranslationRotation
-    nodeCast.translation.y = 30 + gPlayerSyncTable[network_local_index_from_global(o.globalPlayerIndex)].betterCoinsCount/25
+    local targetHeight = collision_find_surface_on_ray(o.oPosX, o.oPosY, o.oPosZ, 0, 30 + 50 + gPlayerSyncTable[network_local_index_from_global(o.globalPlayerIndex)].betterCoinsCount/25, 0, 16).hitPos.y - 50 - o.oPosY
+    nodeCast.translation.y = math.lerp(nodeCast.translation.y, math.max(targetHeight, 30), 0.7)
 end
 
 ---@param o Object
@@ -231,9 +232,11 @@ local function bhv_cowboy_hat_loop(o)
         obj_mark_for_deletion(o)
         return
     end
-    o.oPosX = math.lerp(o.oPosX, m.marioBodyState.animPartsPos[MARIO_ANIM_PART_HEAD].x + m.vel.x, 0.7)
-    o.oPosY = math.lerp(o.oPosY, m.marioBodyState.animPartsPos[MARIO_ANIM_PART_HEAD].y + 100, 0.7)
-    o.oPosZ = math.lerp(o.oPosZ, m.marioBodyState.animPartsPos[MARIO_ANIM_PART_HEAD].z + m.vel.z, 0.7)
+    local partPos = m.marioBodyState.animPartsPos[MARIO_ANIM_PART_HEAD]
+    local targetHeight = collision_find_surface_on_ray(partPos.x, partPos.y, partPos.z, 0, 100 + 70, 0, 16).hitPos.y - 70
+    o.oPosX = math.lerp(o.oPosX, partPos.x + m.vel.x, 0.7)
+    o.oPosY = math.lerp(o.oPosY, targetHeight, 0.7)
+    o.oPosZ = math.lerp(o.oPosZ, partPos.z + m.vel.z, 0.7)
     o.oFaceAnglePitch = 0
     o.oFaceAngleRoll = 0
     o.oFaceAngleYaw = lerp_s16(o.oFaceAngleYaw, m.faceAngle.y, 0.2)

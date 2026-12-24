@@ -145,6 +145,8 @@ It is encouraged that gamemode developers make use of `betterCoins.reward_user_c
     - Boo Coin Switch Jingle
 - Andrea / Cube6
     - JP Red Coin Audio Design/Editing
+- JerThePear
+    - Cowboy Hat Model
 - Squishy Workshop Community
     - Active Playtesting and Feedback
 
