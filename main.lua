@@ -43,6 +43,8 @@ for i = 0, MAX_PLAYERS - 1 do
 end
 local coinRangeHooks = {}
 local function mario_update_coin_range(m)
+    gPlayerSyncTable[0].betterCoinsCount = savedCoinCount
+
     local livesClamp = math.clamp(m.numLives, 0, gLevelValues.maxLives)
     if m.playerIndex == 0 and gBetterCoinValues.livesEnabled and prevLives ~= livesClamp then
         if prevLives == -1 then

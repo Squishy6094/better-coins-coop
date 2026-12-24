@@ -1,6 +1,7 @@
 local E_MODEL_FLOWER = smlua_model_util_get_id("unused_flower_geo")
 local E_MODEL_TRANS_CLOUD = smlua_model_util_get_id("trans_cloud_geo")
 local E_MODEL_RAINBOW_TRAIL = smlua_model_util_get_id("rainbow_trail_geo")
+local E_MODEL_COWBOY_HAT = smlua_model_util_get_id("cowboy_hat_geo")
 
 local TEX_COSMETIC_DEFAULT = get_texture_info("cosmetic_default")
 local TEX_COSMETIC_RAINBOW = get_texture_info("cosmetic_rainbow")
@@ -212,6 +213,34 @@ end
 
 id_bhvCosmeticTransCloud = hook_behavior(nil, OBJ_LIST_UNIMPORTANT, true, bhv_particle_cloud_init, bhv_particle_cloud_loop)
 
+function geo_cowboy_hat_height(node)
+    local o = geo_get_current_object()
+    local nodeCast = cast_graph_node(node.next.next) ---@type GraphNodeTranslationRotation
+    nodeCast.translation.y = 30 + gPlayerSyncTable[network_local_index_from_global(o.globalPlayerIndex)].betterCoinsCount/25
+end
+
+---@param o Object
+local function bhv_cowboy_hat_init(o)
+    o.oFlags = OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE
+end
+
+---@param o Object
+local function bhv_cowboy_hat_loop(o)
+    local m = gMarioStates[network_local_index_from_global(o.globalPlayerIndex)]
+    if not m or is_player_active(m) == 0 or not is_player_wearing_cosmetic(m, "CowboyTask") then
+        obj_mark_for_deletion(o)
+        return
+    end
+    o.oPosX = math.lerp(o.oPosX, m.marioBodyState.animPartsPos[MARIO_ANIM_PART_HEAD].x + m.vel.x, 0.7)
+    o.oPosY = math.lerp(o.oPosY, m.marioBodyState.animPartsPos[MARIO_ANIM_PART_HEAD].y + 100, 0.7)
+    o.oPosZ = math.lerp(o.oPosZ, m.marioBodyState.animPartsPos[MARIO_ANIM_PART_HEAD].z + m.vel.z, 0.7)
+    o.oFaceAnglePitch = 0
+    o.oFaceAngleRoll = 0
+    o.oFaceAngleYaw = lerp_s16(o.oFaceAngleYaw, m.faceAngle.y, 0.2)
+end
+
+id_bhvCowboyHat = hook_behavior(nil, OBJ_LIST_UNIMPORTANT, true, bhv_cowboy_hat_init, bhv_cowboy_hat_loop)
+
 cosmeticList = {
     {
         name = "Hot Footed",
@@ -384,6 +413,32 @@ cosmeticList = {
                             end
                         end)
                     --end
+                end
+            end,
+        }
+    },
+    {
+        name = "High-Roller Hat",
+        key = "CowboyTask",
+        desc = "A Cosmetic that gives you a fancy hat!",
+        texture = TEX_COSMETIC_DEFAULT,
+        hooks = {
+            ---@param m MarioState
+            [HOOK_MARIO_UPDATE] = function(m)
+                -- Spawn object 
+                local o = obj_get_first_with_behavior_id(id_bhvCowboyHat)
+                local objFound = false
+                while o do
+                    if network_local_index_from_global(o.globalPlayerIndex) == m.playerIndex then
+                        objFound = true
+                        break
+                    end
+                    o = obj_get_next_with_same_behavior_id(o)
+                end
+                if not objFound then
+                    o = spawn_non_sync_object(id_bhvCowboyHat, E_MODEL_COWBOY_HAT, m.pos.x, m.pos.y, m.pos.z, function(o)
+                        o.globalPlayerIndex = network_global_index_from_local(m.playerIndex)
+                    end)
                 end
             end,
         }
