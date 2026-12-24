@@ -6,7 +6,7 @@ Lights1 cowboy_hat_Hat_Dark__SHOES__lights = gdSPDefLights1(
 	0x35, 0x8, 0x3,
 	0x72, 0x1C, 0xE, 0x28, 0x28, 0x28);
 
-Vtx cowboy_hat_Bottom_mesh_layer_1_vtx_0[19] = {
+Vtx cowboy_hat_b_dl_mesh_layer_1_vtx_0[19] = {
 	{{{-32, 15, -19}, 0, {155, 496}, {0x19, 0x7C, 0xF8, 0xFF}}},
 	{{{0, 7, -37}, 0, {-16, 496}, {0x00, 0x7E, 0xF0, 0xFF}}},
 	{{{0, 0, -80}, 0, {-16, 496}, {0x00, 0x7E, 0xF0, 0xFF}}},
@@ -28,8 +28,8 @@ Vtx cowboy_hat_Bottom_mesh_layer_1_vtx_0[19] = {
 	{{{-69, 22, 40}, 0, {325, 496}, {0xE0, 0x85, 0xFC, 0xFF}}},
 };
 
-Gfx cowboy_hat_Bottom_mesh_layer_1_tri_0[] = {
-	gsSPVertex(cowboy_hat_Bottom_mesh_layer_1_vtx_0 + 0, 19, 0),
+Gfx cowboy_hat_b_dl_mesh_layer_1_tri_0[] = {
+	gsSPVertex(cowboy_hat_b_dl_mesh_layer_1_vtx_0 + 0, 19, 0),
 	gsSP2Triangles(0, 1, 2, 0, 3, 2, 1, 0),
 	gsSP2Triangles(3, 4, 2, 0, 5, 4, 3, 0),
 	gsSP2Triangles(5, 6, 4, 0, 7, 6, 5, 0),
@@ -42,7 +42,7 @@ Gfx cowboy_hat_Bottom_mesh_layer_1_tri_0[] = {
 	gsSPEndDisplayList(),
 };
 
-Vtx cowboy_hat_Bottom_mesh_layer_1_vtx_1[12] = {
+Vtx cowboy_hat_b_dl_mesh_layer_1_vtx_1[12] = {
 	{{{32, 15, -19}, 0, {155, 496}, {0x6C, 0x00, 0xBC, 0xFF}}},
 	{{{0, 7, -37}, 0, {-16, 496}, {0x00, 0x00, 0x81, 0xFF}}},
 	{{{0, 22, -37}, 0, {-16, 368}, {0x00, 0x00, 0x81, 0xFF}}},
@@ -57,8 +57,8 @@ Vtx cowboy_hat_Bottom_mesh_layer_1_vtx_1[12] = {
 	{{{32, 26, -19}, 0, {155, 368}, {0x6E, 0x00, 0xC1, 0xFF}}},
 };
 
-Gfx cowboy_hat_Bottom_mesh_layer_1_tri_1[] = {
-	gsSPVertex(cowboy_hat_Bottom_mesh_layer_1_vtx_1 + 0, 12, 0),
+Gfx cowboy_hat_b_dl_mesh_layer_1_tri_1[] = {
+	gsSPVertex(cowboy_hat_b_dl_mesh_layer_1_vtx_1 + 0, 12, 0),
 	gsSP2Triangles(0, 1, 2, 0, 3, 2, 1, 0),
 	gsSP2Triangles(3, 4, 2, 0, 5, 4, 3, 0),
 	gsSP2Triangles(5, 6, 4, 0, 7, 6, 5, 0),
@@ -162,12 +162,12 @@ Gfx mat_revert_cowboy_hat_Hat_Dark__SHOES_[] = {
 	gsSPEndDisplayList(),
 };
 
-Gfx cowboy_hat_Bottom_mesh_layer_1[] = {
+Gfx cowboy_hat_b_dl_mesh_layer_1[] = {
 	gsSPDisplayList(mat_cowboy_hat_Hat__SHOES_),
-	gsSPDisplayList(cowboy_hat_Bottom_mesh_layer_1_tri_0),
+	gsSPDisplayList(cowboy_hat_b_dl_mesh_layer_1_tri_0),
 	gsSPDisplayList(mat_revert_cowboy_hat_Hat__SHOES_),
 	gsSPDisplayList(mat_cowboy_hat_Hat_Dark__SHOES_),
-	gsSPDisplayList(cowboy_hat_Bottom_mesh_layer_1_tri_1),
+	gsSPDisplayList(cowboy_hat_b_dl_mesh_layer_1_tri_1),
 	gsSPDisplayList(mat_revert_cowboy_hat_Hat_Dark__SHOES_),
 	gsSPEndDisplayList(),
 };
