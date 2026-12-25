@@ -1367,3 +1367,37 @@ end
 
 
 id_bhvCoinProjectile = hook_behavior(id_bhvCoinProjectile, OBJ_LIST_DEFAULT, true, bhv_coin_projectile_init, bhv_coin_projectile_loop, "bhvCoinProjectile")
+
+E_MODEL_PARADISE_SLIDING_PLATFORM = smlua_model_util_get_id("paradise_sliding_platform_geo")
+local COL_PARADISE_SLIDING_PLATFORM = smlua_collision_util_get("paradise_sliding_platform_collision")
+
+---@param o Object
+local function bhv_paradise_sliding_platform_init(o)
+    o.oFlags = OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE
+    o.oCollisionDistance = 10000
+    o.collisionData = COL_PARADISE_SLIDING_PLATFORM
+    o.oHomeX = o.oPosX
+    o.oHomeY = o.oPosY
+    o.oHomeZ = o.oPosZ
+
+    o.parentObj = obj_get_nearest_object_with_behavior_id(o, id_bhvFloorSwitchHiddenObjects)
+end
+
+---@param o Object
+local function bhv_paradise_sliding_platform_loop(o)
+    local switchOn = o.parentObj.oAction == PURPLE_SWITCH_TICKING
+    local targetX = o.oHomeX + (switchOn and 700 or 0)
+    local speed = switchOn and 100 or 25
+    load_object_collision_model()
+    local prevPosX = o.oPosX
+    o.oPosX = approach_f32(o.oPosX, targetX, speed, speed)
+
+    for i = 0, MAX_PLAYERS - 1 do
+        local m = gMarioStates[i]
+        if (is_player_active(m) ~= 0 and gMarioStates[i].marioObj.platform == o) then
+            m.pos.x = m.pos.x + (o.oPosX - prevPosX)
+        end
+    end
+end
+
+id_bhvParadiseSlidingPlatform = hook_behavior(id_bhvParadiseSlidingPlatform, OBJ_LIST_SURFACE, true, bhv_paradise_sliding_platform_init, bhv_paradise_sliding_platform_loop, "bhvParadiseSlidingPlatform")
