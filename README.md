@@ -132,7 +132,7 @@ It is encouraged that gamemode developers make use of `betterCoins.reward_user_c
     - Boo Coin Textures
 - OneCalledRPG
     - Shop Item Sprites
-- Denpakai32
+- Denpakei32
     - Scarecrow Model
     - Shopkeeper Model
 - Blocky.cmd 
