@@ -1,0 +1,14 @@
+extern const GeoLayout stand_geo[];
+extern Lights1 stand_wood_lights;
+extern Lights1 stand_doohickeys_lights;
+extern u8 stand_wood_ci8[];
+extern u8 stand_wood_pal_rgba16[];
+extern u8 stand_doohickeys_ia8[];
+extern Vtx stand_stand_mesh_layer_1_vtx_0[116];
+extern Gfx stand_stand_mesh_layer_1_tri_0[];
+extern Vtx stand_stand_mesh_layer_6_vtx_0[6];
+extern Gfx stand_stand_mesh_layer_6_tri_0[];
+extern Gfx mat_stand_wood[];
+extern Gfx mat_stand_doohickeys[];
+extern Gfx stand_stand_mesh_layer_1_with_revert[];
+extern Gfx stand_stand_mesh_layer_6_with_revert[];
