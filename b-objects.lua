@@ -851,7 +851,7 @@ hook_event(HOOK_ON_MODS_LOADED, on_mods_loaded)
 
 E_MODEL_SHOPKEEPER = smlua_model_util_get_id("shopkeeper_geo")
 
-function shopkeeper_money_bag_switch(node, matStackIndex)
+function geo_shopkeeper_money_bag_switch(node, matStackIndex)
     local asSwitchNode = cast_graph_node(node)
     local o = geo_get_current_object()
     local toNode = 1
@@ -859,7 +859,7 @@ function shopkeeper_money_bag_switch(node, matStackIndex)
     asSwitchNode.selectedCase = toNode
 end
 
-function shopkeeper_gameboy_switch(node, matStackIndex)
+function geo_shopkeeper_gameboy_switch(node, matStackIndex)
     local asSwitchNode = cast_graph_node(node)
     local o = geo_get_current_object()
     local toNode = 1
@@ -867,7 +867,7 @@ function shopkeeper_gameboy_switch(node, matStackIndex)
     asSwitchNode.selectedCase = toNode
 end
 
-function shopkeeper_face_switch(node, matStackIndex)
+function geo_shopkeeper_face_switch(node, matStackIndex)
     local asSwitchNode = cast_graph_node(node)
     local o = geo_get_current_object()
     local toNode = 0
@@ -931,6 +931,7 @@ end
 local function bhv_shopkeeper_loop(o)
     o.oIntangibleTimer = 0
     if o.oAction == 0 then
+        smlua_anim_util_set_animation(o, ANIM_SHOPKEEPER_IDLE)
         local animFrame = o.header.gfx.animInfo.animFrame;
 
         o.oBobombBuddyPosXCopy = o.oPosX;

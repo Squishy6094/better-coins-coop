@@ -648,11 +648,11 @@ Gfx shopkeeper_hair_mesh_layer_1_tri_0[] = {
 
 
 Gfx mat_shopkeeper_sack_seam[] = {
-	gsSPLoadGeometryMode(G_ZBUFFER | G_CULL_BACK | G_SHADE | G_LIGHTING | G_SHADING_SMOOTH),
+	gsSPLoadGeometryMode(G_CULL_BACK | G_LIGHTING | G_SHADE | G_SHADING_SMOOTH | G_ZBUFFER),
 	gsSPSetLights1(shopkeeper_sack_seam_lights),
 	gsDPPipeSync(),
 	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT, TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT),
-	gsSPSetOtherMode(G_SETOTHERMODE_H, 4, 20, G_TP_PERSP | G_TD_CLAMP | G_TL_TILE | G_TC_FILT | G_TT_RGBA16 | G_TF_BILERP | G_CYC_1CYCLE | G_AD_NOISE | G_CK_NONE | G_CD_MAGICSQ | G_PM_1PRIMITIVE),
+	gsSPSetOtherMode(G_SETOTHERMODE_H, 4, 20, G_AD_NOISE | G_CD_MAGICSQ | G_CK_NONE | G_CYC_1CYCLE | G_PM_1PRIMITIVE | G_TC_FILT | G_TD_CLAMP | G_TF_BILERP | G_TL_TILE | G_TP_PERSP | G_TT_RGBA16),
 	gsSPSetOtherMode(G_SETOTHERMODE_L, 0, 3, G_AC_NONE | G_ZS_PIXEL),
 	gsSPTexture(65535, 65535, 0, 0, 1),
 	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, shopkeeper_sack_seam_pal_rgba16),
@@ -667,11 +667,11 @@ Gfx mat_shopkeeper_sack_seam[] = {
 };
 
 Gfx mat_shopkeeper_gameboy[] = {
-	gsSPLoadGeometryMode(G_ZBUFFER | G_CULL_BACK | G_SHADE | G_LIGHTING | G_SHADING_SMOOTH),
+	gsSPLoadGeometryMode(G_CULL_BACK | G_LIGHTING | G_SHADE | G_SHADING_SMOOTH | G_ZBUFFER),
 	gsSPSetLights1(shopkeeper_gameboy_lights),
 	gsDPPipeSync(),
 	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT, TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT),
-	gsSPSetOtherMode(G_SETOTHERMODE_H, 4, 20, G_TP_PERSP | G_TD_CLAMP | G_TL_TILE | G_TC_FILT | G_TT_RGBA16 | G_TF_BILERP | G_CYC_1CYCLE | G_AD_NOISE | G_CK_NONE | G_CD_MAGICSQ | G_PM_1PRIMITIVE),
+	gsSPSetOtherMode(G_SETOTHERMODE_H, 4, 20, G_AD_NOISE | G_CD_MAGICSQ | G_CK_NONE | G_CYC_1CYCLE | G_PM_1PRIMITIVE | G_TC_FILT | G_TD_CLAMP | G_TF_BILERP | G_TL_TILE | G_TP_PERSP | G_TT_RGBA16),
 	gsSPSetOtherMode(G_SETOTHERMODE_L, 0, 3, G_AC_NONE | G_ZS_PIXEL),
 	gsSPTexture(65535, 65535, 0, 0, 1),
 	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, shopkeeper_gameboy_pal_rgba16),
@@ -686,22 +686,22 @@ Gfx mat_shopkeeper_gameboy[] = {
 };
 
 Gfx mat_shopkeeper_shoe[] = {
-	gsSPLoadGeometryMode(G_ZBUFFER | G_CULL_BACK | G_SHADE | G_LIGHTING | G_SHADING_SMOOTH),
+	gsSPLoadGeometryMode(G_CULL_BACK | G_LIGHTING | G_SHADE | G_SHADING_SMOOTH | G_ZBUFFER),
 	gsSPSetLights1(shopkeeper_shoe_lights),
 	gsDPPipeSync(),
 	gsDPSetCombineLERP(0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT, 0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT),
-	gsSPSetOtherMode(G_SETOTHERMODE_H, 4, 20, G_TT_NONE | G_TD_CLAMP | G_TP_PERSP | G_TL_TILE | G_TC_FILT | G_TF_BILERP | G_CYC_1CYCLE | G_AD_NOISE | G_CK_NONE | G_CD_MAGICSQ | G_PM_1PRIMITIVE),
+	gsSPSetOtherMode(G_SETOTHERMODE_H, 4, 20, G_AD_NOISE | G_CD_MAGICSQ | G_CK_NONE | G_CYC_1CYCLE | G_PM_1PRIMITIVE | G_TC_FILT | G_TD_CLAMP | G_TF_BILERP | G_TL_TILE | G_TP_PERSP | G_TT_NONE),
 	gsSPSetOtherMode(G_SETOTHERMODE_L, 0, 3, G_AC_NONE | G_ZS_PIXEL),
 	gsSPTexture(65535, 65535, 0, 0, 1),
 	gsSPEndDisplayList(),
 };
 
 Gfx mat_shopkeeper_bag[] = {
-	gsSPLoadGeometryMode(G_ZBUFFER | G_CULL_BACK | G_SHADE | G_LIGHTING | G_SHADING_SMOOTH),
+	gsSPLoadGeometryMode(G_CULL_BACK | G_LIGHTING | G_SHADE | G_SHADING_SMOOTH | G_ZBUFFER),
 	gsSPSetLights1(shopkeeper_bag_lights),
 	gsDPPipeSync(),
 	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT, TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT),
-	gsSPSetOtherMode(G_SETOTHERMODE_H, 4, 20, G_TP_PERSP | G_TD_CLAMP | G_TL_TILE | G_TC_FILT | G_TT_RGBA16 | G_TF_BILERP | G_CYC_1CYCLE | G_AD_NOISE | G_CK_NONE | G_CD_MAGICSQ | G_PM_1PRIMITIVE),
+	gsSPSetOtherMode(G_SETOTHERMODE_H, 4, 20, G_AD_NOISE | G_CD_MAGICSQ | G_CK_NONE | G_CYC_1CYCLE | G_PM_1PRIMITIVE | G_TC_FILT | G_TD_CLAMP | G_TF_BILERP | G_TL_TILE | G_TP_PERSP | G_TT_RGBA16),
 	gsSPSetOtherMode(G_SETOTHERMODE_L, 0, 3, G_AC_NONE | G_ZS_PIXEL),
 	gsSPTexture(65535, 65535, 0, 0, 1),
 	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, shopkeeper_bag_pal_rgba16),
@@ -716,11 +716,11 @@ Gfx mat_shopkeeper_bag[] = {
 };
 
 Gfx mat_shopkeeper_face_open[] = {
-	gsSPLoadGeometryMode(G_ZBUFFER | G_CULL_BACK | G_SHADE | G_LIGHTING | G_SHADING_SMOOTH),
+	gsSPLoadGeometryMode(G_CULL_BACK | G_LIGHTING | G_SHADE | G_SHADING_SMOOTH | G_ZBUFFER),
 	gsSPSetLights1(shopkeeper_face_open_lights),
 	gsDPPipeSync(),
 	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT, TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT),
-	gsSPSetOtherMode(G_SETOTHERMODE_H, 4, 20, G_TP_PERSP | G_TD_CLAMP | G_TL_TILE | G_TC_FILT | G_TT_RGBA16 | G_TF_BILERP | G_CYC_1CYCLE | G_AD_NOISE | G_CK_NONE | G_CD_MAGICSQ | G_PM_1PRIMITIVE),
+	gsSPSetOtherMode(G_SETOTHERMODE_H, 4, 20, G_AD_NOISE | G_CD_MAGICSQ | G_CK_NONE | G_CYC_1CYCLE | G_PM_1PRIMITIVE | G_TC_FILT | G_TD_CLAMP | G_TF_BILERP | G_TL_TILE | G_TP_PERSP | G_TT_RGBA16),
 	gsSPSetOtherMode(G_SETOTHERMODE_L, 0, 3, G_AC_NONE | G_ZS_PIXEL),
 	gsSPTexture(65535, 65535, 0, 0, 1),
 	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, shopkeeper_face_open_pal_rgba16),
@@ -735,11 +735,11 @@ Gfx mat_shopkeeper_face_open[] = {
 };
 
 Gfx mat_shopkeeper_shoe_phong[] = {
-	gsSPLoadGeometryMode(G_ZBUFFER | G_SHADE | G_LIGHTING | G_TEXTURE_GEN | G_SHADING_SMOOTH),
+	gsSPLoadGeometryMode(G_LIGHTING | G_SHADE | G_SHADING_SMOOTH | G_TEXTURE_GEN | G_ZBUFFER),
 	gsSPSetLights1(shopkeeper_shoe_phong_lights),
 	gsDPPipeSync(),
 	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, TEXEL0, 0, PRIMITIVE, 0, TEXEL0, 0, SHADE, 0, TEXEL0, 0, PRIMITIVE, 0),
-	gsSPSetOtherMode(G_SETOTHERMODE_H, 4, 20, G_TP_PERSP | G_TD_CLAMP | G_TL_TILE | G_TC_FILT | G_TT_RGBA16 | G_TF_BILERP | G_CYC_1CYCLE | G_AD_NOISE | G_CK_NONE | G_CD_MAGICSQ | G_PM_1PRIMITIVE),
+	gsSPSetOtherMode(G_SETOTHERMODE_H, 4, 20, G_AD_NOISE | G_CD_MAGICSQ | G_CK_NONE | G_CYC_1CYCLE | G_PM_1PRIMITIVE | G_TC_FILT | G_TD_CLAMP | G_TF_BILERP | G_TL_TILE | G_TP_PERSP | G_TT_RGBA16),
 	gsSPSetOtherMode(G_SETOTHERMODE_L, 0, 3, G_AC_NONE | G_ZS_PIXEL),
 	gsSPTexture(960, 960, 0, 0, 1),
 	gsDPSetPrimColor(0, 0, 255, 255, 255, 255),
@@ -755,11 +755,11 @@ Gfx mat_shopkeeper_shoe_phong[] = {
 };
 
 Gfx mat_shopkeeper_face_closed[] = {
-	gsSPLoadGeometryMode(G_ZBUFFER | G_CULL_BACK | G_SHADE | G_LIGHTING | G_SHADING_SMOOTH),
+	gsSPLoadGeometryMode(G_CULL_BACK | G_LIGHTING | G_SHADE | G_SHADING_SMOOTH | G_ZBUFFER),
 	gsSPSetLights1(shopkeeper_face_closed_lights),
 	gsDPPipeSync(),
 	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT, TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT),
-	gsSPSetOtherMode(G_SETOTHERMODE_H, 4, 20, G_TP_PERSP | G_TD_CLAMP | G_TL_TILE | G_TC_FILT | G_TT_RGBA16 | G_TF_BILERP | G_CYC_1CYCLE | G_AD_NOISE | G_CK_NONE | G_CD_MAGICSQ | G_PM_1PRIMITIVE),
+	gsSPSetOtherMode(G_SETOTHERMODE_H, 4, 20, G_AD_NOISE | G_CD_MAGICSQ | G_CK_NONE | G_CYC_1CYCLE | G_PM_1PRIMITIVE | G_TC_FILT | G_TD_CLAMP | G_TF_BILERP | G_TL_TILE | G_TP_PERSP | G_TT_RGBA16),
 	gsSPSetOtherMode(G_SETOTHERMODE_L, 0, 3, G_AC_NONE | G_ZS_PIXEL),
 	gsSPTexture(65535, 65535, 0, 0, 1),
 	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, shopkeeper_face_closed_pal_rgba16),
@@ -774,11 +774,11 @@ Gfx mat_shopkeeper_face_closed[] = {
 };
 
 Gfx mat_shopkeeper_face_lift[] = {
-	gsSPLoadGeometryMode(G_ZBUFFER | G_CULL_BACK | G_SHADE | G_LIGHTING | G_SHADING_SMOOTH),
+	gsSPLoadGeometryMode(G_CULL_BACK | G_LIGHTING | G_SHADE | G_SHADING_SMOOTH | G_ZBUFFER),
 	gsSPSetLights1(shopkeeper_face_lift_lights),
 	gsDPPipeSync(),
 	gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT, TEXEL0, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT),
-	gsSPSetOtherMode(G_SETOTHERMODE_H, 4, 20, G_TP_PERSP | G_TD_CLAMP | G_TL_TILE | G_TC_FILT | G_TT_RGBA16 | G_TF_BILERP | G_CYC_1CYCLE | G_AD_NOISE | G_CK_NONE | G_CD_MAGICSQ | G_PM_1PRIMITIVE),
+	gsSPSetOtherMode(G_SETOTHERMODE_H, 4, 20, G_AD_NOISE | G_CD_MAGICSQ | G_CK_NONE | G_CYC_1CYCLE | G_PM_1PRIMITIVE | G_TC_FILT | G_TD_CLAMP | G_TF_BILERP | G_TL_TILE | G_TP_PERSP | G_TT_RGBA16),
 	gsSPSetOtherMode(G_SETOTHERMODE_L, 0, 3, G_AC_NONE | G_ZS_PIXEL),
 	gsSPTexture(65535, 65535, 0, 0, 1),
 	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, shopkeeper_face_lift_pal_rgba16),
