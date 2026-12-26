@@ -949,6 +949,7 @@ local function bhv_shopkeeper_loop(o)
             o.oAction = 1;
         end
     elseif o.oAction == 1 then
+        smlua_anim_util_set_animation(o, ANIM_SHOPKEEPER_DIALOG_START)
         if cutscene_object_with_dialog(CUTSCENE_DIALOG, o, get_shopkeeper_dialog_from_context(o)) ~= BOBOMB_BUDDY_BP_STYPE_GENERIC then
             set_mario_action(m, ACT_READING_NPC_DIALOG, 0)
             gShopBoxState = 0
